@@ -1,0 +1,3077 @@
+{
+  "_meta": {
+    "notes": [
+      "HOLE: Combat MK.3 (Defensive) — referenced in Shields page as compatible with Heavy Shield but has NO entry in the Augments wiki page. All stats unknown.",
+      "HOLE: Looting MK.3 (Cautious) — additional_slots field appears blank in source. May be none or data missing.",
+      "HOLE: Aphelion (Legendary) — all stats missing from xlsx. Weapon may be unreleased or data not yet published.",
+      "HOLE: Jupiter (Legendary) — fire rate and reload time missing from xlsx.",
+      "HOLE: Equalizer (Legendary) — fire rate and reload time missing from xlsx.",
+      "HOLE: Hullcracker — reload time missing from xlsx.",
+      "HOLE: Attachment slot definitions per gun — which guns accept which attachment categories not in any source. attachments arrays left empty.",
+      "HOLE: Tier I-III gun stat variants not in source. All stats shown are Tier IV.",
+      "HOLE: Energy Clip — buy price and crafting recipe not listed in Ammunition wiki page.",
+      "HOLE: Surge Shield Recharger — buy price not listed.",
+      "HOLE: Vita Spray — healing and duration fields incomplete in source.",
+      "HOLE: Several edibles (Agave, Prickly Pear, Root, Resin, Moss) — stats incomplete in Medical wiki page.",
+      "Added top-level medical, grenades, and gadgets arrays parsed from uploaded Fandom HTML pages. These arrays are intended for quick-use/gadget slot selection in the loadout UI."
+    ],
+    "sources": [
+      "Arc Raiders Wiki - Weapons",
+      "Arc Raiders Wiki - Shields",
+      "Arc Raiders Wiki - Augments",
+      "Arc Raiders Wiki - Attachments",
+      "Arc Raiders Wiki - Ammunition",
+      "Arc Raiders Wiki - Grenades",
+      "Arc Raiders Wiki - Medical",
+      "ARC_Raiders_Detailed_Weapon_Stats.xlsx",
+      "Arc Raiders Wiki - Blueprints HTML table",
+      "Uploaded Medical Fandom HTML",
+      "Uploaded Grenades Fandom HTML",
+      "Uploaded Gadgets Fandom HTML"
+    ],
+    "craft_cost_merge": {
+      "source_workbook": "Copy of ARC RAIDERS ITEM MASTERSHEET.xlsx",
+      "source_sheet": "Crafting",
+      "matched_json_items": 44,
+      "source_recipe_rows": 76,
+      "note": "craft_cost was updated from the spreadsheet where a matching crafted item was found. Previous values were preserved in craft_cost_previous when different. craft_materials contains parsed material quantities."
+    },
+    "quick_slot_items_merge": {
+      "medical_count": 24,
+      "grenades_count": 29,
+      "gadgets_count": 13,
+      "output_arrays": [
+        "medical",
+        "grenades",
+        "gadgets"
+      ],
+      "note": "Existing app normalizeData() should combine data.gadgets, data.grenades, and data.medical into the quick-use selection list."
+    }
+  },
+  "guns": [
+    {
+      "id": "aphelion",
+      "name": "Aphelion",
+      "type": "Battle Rifle",
+      "rarity": "Legendary",
+      "description": "Fires high velocity energy rounds.",
+      "ammo_type": "Energy Clip",
+      "firing_mode": "2-Round Burst",
+      "arc_armor_penetration": "Strong",
+      "stats": {
+        "damage_body": null,
+        "damage_head": null,
+        "headshot_multiplier": null,
+        "fire_rate": null,
+        "mag_size": null,
+        "reload_time": null,
+        "effective_dps_body": null,
+        "effective_dps_head": null,
+        "cyclic_dps_body": null,
+        "shots_to_kill_body": null,
+        "shots_to_kill_head": null,
+        "effective_ttk_body": null,
+        "effective_ttk_head": null,
+        "damage_per_mag": null,
+        "mag_dump_time": null,
+        "note": "HOLE: All stats missing from xlsx."
+      },
+      "attachments": [],
+      "craft_materials": {
+        "Magnetic Accelerator": 3,
+        "Complex Gun Parts": 3,
+        "Matriarch Reactor": 1
+      },
+      "craft_cost_source": "Blueprints page HTML table",
+      "craft_cost": "3x Magnetic Accelerator 3x Complex Gun Parts 1x Matriarch Reactor",
+      "crafted_at": "Gunsmith III",
+      "sell_price": 5000
+    },
+    {
+      "id": "jupiter",
+      "name": "Jupiter",
+      "type": "Bolt Action Sniper Rifle",
+      "rarity": "Legendary",
+      "description": "Fires projectiles at an incredible velocity, capable of damaging multiple targets with one shot.",
+      "ammo_type": "Energy Clip",
+      "firing_mode": "Bolt-Action",
+      "arc_armor_penetration": "Strong",
+      "stats": {
+        "damage_body": 55,
+        "damage_head": 110,
+        "headshot_multiplier": 2,
+        "fire_rate": null,
+        "mag_size": 5,
+        "reload_time": null,
+        "effective_dps_body": null,
+        "effective_dps_head": null,
+        "cyclic_dps_body": null,
+        "shots_to_kill_body": 2,
+        "shots_to_kill_head": 2,
+        "effective_ttk_body": null,
+        "effective_ttk_head": null,
+        "damage_per_mag": 275,
+        "mag_dump_time": null,
+        "note": "HOLE: Fire rate and reload time missing."
+      },
+      "attachments": [],
+      "craft_cost": "3x Magnetic Accelerator 3x Complex Gun Parts 1x Queen Reactor",
+      "craft_materials": {
+        "Magnetic Accelerator": 3,
+        "Complex Gun Parts": 3,
+        "Queen Reactor": 1
+      },
+      "crafted_at": "Gunsmith III",
+      "craft_cost_source": "Blueprints page HTML table",
+      "craft_cost_previous": "Magnetic Accelerators ×3, Complex Gun Parts ×3, Queen Reactor ×1",
+      "sell_price": 5000
+    },
+    {
+      "id": "equalizer",
+      "name": "Equalizer",
+      "type": "Energy Beam Gun",
+      "rarity": "Legendary",
+      "description": "A high capacity experimental beam rifle.",
+      "ammo_type": "Energy Clip",
+      "firing_mode": "Full-Automatic",
+      "arc_armor_penetration": "Very Strong",
+      "stats": {
+        "damage_body": 8,
+        "damage_head": 16,
+        "headshot_multiplier": 2,
+        "fire_rate": null,
+        "mag_size": 50,
+        "reload_time": null,
+        "effective_dps_body": null,
+        "effective_dps_head": null,
+        "cyclic_dps_body": null,
+        "shots_to_kill_body": 18,
+        "shots_to_kill_head": 9,
+        "effective_ttk_body": null,
+        "effective_ttk_head": null,
+        "damage_per_mag": 400,
+        "mag_dump_time": null,
+        "note": "HOLE: Fire rate and reload time missing."
+      },
+      "attachments": [],
+      "craft_cost": "3x Magnetic Accelerator 3x Complex Gun Parts 1x Queen Reactor",
+      "craft_materials": {
+        "Magnetic Accelerator": 3,
+        "Complex Gun Parts": 3,
+        "Queen Reactor": 1
+      },
+      "crafted_at": "Gunsmith III",
+      "craft_cost_source": "Blueprints page HTML table",
+      "craft_cost_previous": "Magnetic Accelerators ×3, Complex Gun Parts ×3, Queen Reactor ×1",
+      "sell_price": 5000
+    },
+    {
+      "id": "bobcat",
+      "name": "Bobcat",
+      "type": "SMG",
+      "rarity": "Epic",
+      "description": "Has high fire rate but low accuracy.",
+      "ammo_type": "Light Ammo",
+      "firing_mode": "Full-Automatic",
+      "arc_armor_penetration": "Very Weak",
+      "stats": {
+        "damage_body": 6,
+        "damage_head": 12,
+        "headshot_multiplier": 2,
+        "fire_rate": 17.15,
+        "mag_size": 20,
+        "reload_time": 2.07,
+        "effective_dps_body": 37.76,
+        "effective_dps_head": 75.52,
+        "cyclic_dps_body": 102.9,
+        "shots_to_kill_body": 25,
+        "shots_to_kill_head": 13,
+        "effective_ttk_body": 3.469,
+        "effective_ttk_head": 0.7,
+        "damage_per_mag": 120,
+        "mag_dump_time": 1.108
+      },
+      "attachments": [],
+      "craft_materials": {
+        "Magnetic Accelerator": 1,
+        "Light Gun Parts": 3,
+        "Exodus Modules": 2
+      },
+      "craft_cost_source": "Blueprints page HTML table",
+      "craft_cost": "1x Magnetic Accelerator 3x Light Gun Parts 2x Exodus Modules",
+      "crafted_at": "Gunsmith III",
+      "sell_price": 5000
+    },
+    {
+      "id": "tempest",
+      "name": "Tempest",
+      "type": "Assault Rifle",
+      "rarity": "Epic",
+      "description": "Fully automatic assault rifle with moderate fire rate and accuracy.",
+      "ammo_type": "Medium Ammo",
+      "firing_mode": "Fully-Automatic",
+      "arc_armor_penetration": "Moderate",
+      "stats": {
+        "damage_body": 10,
+        "damage_head": 15,
+        "headshot_multiplier": 1.5,
+        "fire_rate": 9.23,
+        "mag_size": 25,
+        "reload_time": 2.25,
+        "effective_dps_body": 51.54,
+        "effective_dps_head": 77.32,
+        "cyclic_dps_body": 92.3,
+        "shots_to_kill_body": 15,
+        "shots_to_kill_head": 10,
+        "effective_ttk_body": 1.517,
+        "effective_ttk_head": 0.975,
+        "damage_per_mag": 250,
+        "mag_dump_time": 2.6
+      },
+      "attachments": [],
+      "craft_materials": {
+        "Magnetic Accelerator": 1,
+        "Medium Gun Parts": 3,
+        "Exodus Modules": 2
+      },
+      "craft_cost_source": "Blueprints page HTML table",
+      "craft_cost": "1x Magnetic Accelerator 3x Medium Gun Parts 2x Exodus Modules",
+      "crafted_at": "Gunsmith III",
+      "sell_price": 5000
+    },
+    {
+      "id": "vulcano",
+      "name": "Vulcano",
+      "type": "Semi-Auto Shotgun",
+      "rarity": "Epic",
+      "description": "Has good bullet spread but sharp falloff.",
+      "ammo_type": "Shotgun Ammo",
+      "firing_mode": "Semi-Automatic",
+      "arc_armor_penetration": "Weak",
+      "stats": {
+        "damage_body": 49.5,
+        "damage_head": 49.5,
+        "headshot_multiplier": 1,
+        "fire_rate": 2.509,
+        "mag_size": 4,
+        "reload_time": 2.1,
+        "effective_dps_body": 60.08,
+        "effective_dps_head": 60.08,
+        "cyclic_dps_body": 124.2,
+        "shots_to_kill_body": 4,
+        "shots_to_kill_head": 4,
+        "effective_ttk_body": 1.196,
+        "effective_ttk_head": 1.196,
+        "damage_per_mag": 198,
+        "mag_dump_time": 1.196
+      },
+      "attachments": [],
+      "craft_materials": {
+        "Magnetic Accelerator": 1,
+        "Heavy Gun Parts": 3,
+        "Exodus Modules": 1
+      },
+      "craft_cost_source": "Blueprints page HTML table",
+      "craft_cost": "1x Magnetic Accelerator 3x Heavy Gun Parts 1x Exodus Modules",
+      "crafted_at": "Gunsmith III",
+      "sell_price": 5000
+    },
+    {
+      "id": "bettina",
+      "name": "Bettina",
+      "type": "Assault Rifle",
+      "rarity": "Epic",
+      "description": "Has slow fire rate and high damage output.",
+      "ammo_type": "Heavy Ammo",
+      "firing_mode": "Full-Automatic",
+      "arc_armor_penetration": "Strong",
+      "stats": {
+        "damage_body": 14,
+        "damage_head": 28,
+        "headshot_multiplier": 2,
+        "fire_rate": 5.497,
+        "mag_size": 20,
+        "reload_time": 3.802,
+        "effective_dps_body": 38.58,
+        "effective_dps_head": 77.15,
+        "cyclic_dps_body": 76.96,
+        "shots_to_kill_body": 11,
+        "shots_to_kill_head": 6,
+        "effective_ttk_body": 1.819,
+        "effective_ttk_head": 0.91,
+        "damage_per_mag": 280,
+        "mag_dump_time": 3.456
+      },
+      "attachments": [],
+      "craft_cost": "3x Advanced Mechanical Components 3x Heavy Gun Parts 3x Canister",
+      "craft_materials": {
+        "Advanced Mechanical Components": 3,
+        "Heavy Gun Parts": 3,
+        "Canister": 3
+      },
+      "crafted_at": "Gunsmith III",
+      "craft_cost_source": "Blueprints page HTML table",
+      "craft_cost_previous": "Advanced Mechanical Components ×3, Heavy Gun Parts ×3, Canisters ×3",
+      "sell_price": 5000
+    },
+    {
+      "id": "hullcracker",
+      "name": "Hullcracker",
+      "type": "Grenade Launcher",
+      "rarity": "Epic",
+      "description": "Fires explosive projectiles that only detonate when hitting ARC.",
+      "ammo_type": "Launcher Ammo",
+      "firing_mode": "Pump-Action",
+      "arc_armor_penetration": "Very Strong",
+      "stats": {
+        "damage_body": 100,
+        "damage_head": null,
+        "headshot_multiplier": null,
+        "fire_rate": 1,
+        "mag_size": 5,
+        "reload_time": null,
+        "effective_dps_body": 1,
+        "effective_dps_head": null,
+        "cyclic_dps_body": 100,
+        "shots_to_kill_body": 2,
+        "shots_to_kill_head": 1,
+        "effective_ttk_body": 1,
+        "effective_ttk_head": 1,
+        "damage_per_mag": 500,
+        "mag_dump_time": 1,
+        "note": "HOLE: Reload time missing. Loads rounds individually."
+      },
+      "attachments": [],
+      "craft_materials": {
+        "Magnetic Accelerator": 1,
+        "Heavy Gun Parts": 3,
+        "Exodus Modules": 1
+      },
+      "craft_cost_source": "Blueprints page HTML table",
+      "craft_cost": "1x Magnetic Accelerator 3x Heavy Gun Parts 1x Exodus Modules",
+      "crafted_at": "Gunsmith III",
+      "sell_price": 5000
+    },
+    {
+      "id": "torrente",
+      "name": "Torrente",
+      "type": "LMG",
+      "rarity": "Rare",
+      "description": "Has a large ammo capacity, but is only accurate while crouched.",
+      "ammo_type": "Medium Ammo",
+      "firing_mode": "Fully-Automatic",
+      "arc_armor_penetration": "Moderate",
+      "stats": {
+        "damage_body": 8,
+        "damage_head": 16,
+        "headshot_multiplier": 2,
+        "fire_rate": 13.36,
+        "mag_size": 90,
+        "reload_time": 4.417,
+        "effective_dps_body": 64.99,
+        "effective_dps_head": 129.99,
+        "cyclic_dps_body": 106.88,
+        "shots_to_kill_body": 18,
+        "shots_to_kill_head": 9,
+        "effective_ttk_body": 1.272,
+        "effective_ttk_head": 0.599,
+        "damage_per_mag": 720,
+        "mag_dump_time": 6.662
+      },
+      "attachments": [],
+      "craft_cost": "2x Advanced Mechanical Components 3x Medium Gun Parts 6x Steel Spring",
+      "craft_materials": {
+        "Advanced Mechanical Components": 2,
+        "Medium Gun Parts": 3,
+        "Steel Spring": 6
+      },
+      "crafted_at": "Gunsmith II",
+      "craft_cost_source": "Blueprints page HTML table",
+      "sell_price": 5000
+    },
+    {
+      "id": "venator",
+      "name": "Venator",
+      "type": "2 Shot Pistol",
+      "rarity": "Rare",
+      "description": "Fires two shots at a time.",
+      "ammo_type": "Medium Ammo",
+      "firing_mode": "Semi-Automatic",
+      "arc_armor_penetration": "Moderate",
+      "stats": {
+        "damage_body": 18,
+        "damage_head": 45,
+        "headshot_multiplier": 2.5,
+        "fire_rate": 5.827,
+        "mag_size": 10,
+        "reload_time": 1.775,
+        "effective_dps_body": 54.22,
+        "effective_dps_head": 135.56,
+        "cyclic_dps_body": 104.88,
+        "shots_to_kill_body": 9,
+        "shots_to_kill_head": 4,
+        "effective_ttk_body": 1.373,
+        "effective_ttk_head": 0.515,
+        "damage_per_mag": 180,
+        "mag_dump_time": 1.545
+      },
+      "attachments": [],
+      "craft_cost": "2x Advanced Mechanical Components 3x Medium Gun Parts 5x Magnet",
+      "craft_materials": {
+        "Advanced Mechanical Components": 2,
+        "Medium Gun Parts": 3,
+        "Magnet": 5
+      },
+      "crafted_at": "Gunsmith II",
+      "craft_cost_source": "Blueprints page HTML table",
+      "craft_cost_previous": "Advanced Mechanical Components ×2, Medium Gun Parts ×3, Wires ×7",
+      "sell_price": 5000
+    },
+    {
+      "id": "renegade",
+      "name": "Renegade",
+      "type": "Lever-Action Rifle",
+      "rarity": "Rare",
+      "description": "Has high damage output, accuracy and headshot damage.",
+      "ammo_type": "Medium Ammo",
+      "firing_mode": "Lever-Action",
+      "arc_armor_penetration": "Moderate",
+      "stats": {
+        "damage_body": 35,
+        "damage_head": 78.75,
+        "headshot_multiplier": 2.25,
+        "fire_rate": 1.299,
+        "mag_size": 8,
+        "reload_time": 4.56,
+        "effective_dps_body": 28.14,
+        "effective_dps_head": 63.31,
+        "cyclic_dps_body": 45.45,
+        "shots_to_kill_body": 5,
+        "shots_to_kill_head": 3,
+        "effective_ttk_body": 3.08,
+        "effective_ttk_head": 1.54,
+        "damage_per_mag": 280,
+        "mag_dump_time": 5.391,
+        "note": "Loads rounds individually."
+      },
+      "attachments": [],
+      "craft_cost": "Advanced Mechanical Components ×2, Medium Gun Parts ×3, Oil ×5",
+      "craft_materials": {
+        "Advanced Mechanical Components": 2,
+        "Medium Gun Parts": 3,
+        "Oil": 5
+      },
+      "crafted_at": "Gunsmith",
+      "craft_cost_source": "Copy of ARC RAIDERS ITEM MASTERSHEET.xlsx / Crafting sheet"
+    },
+    {
+      "id": "osprey",
+      "name": "Osprey",
+      "type": "Scoped Sniper Rifle",
+      "rarity": "Rare",
+      "description": "Has reliable damage output and accuracy.",
+      "ammo_type": "Medium Ammo",
+      "firing_mode": "Bolt-Action",
+      "arc_armor_penetration": "Moderate",
+      "stats": {
+        "damage_body": 45,
+        "damage_head": 90,
+        "headshot_multiplier": 2,
+        "fire_rate": 0.818,
+        "mag_size": 8,
+        "reload_time": 2.556,
+        "effective_dps_body": 32.38,
+        "effective_dps_head": 64.76,
+        "cyclic_dps_body": 36.79,
+        "shots_to_kill_body": 4,
+        "shots_to_kill_head": 2,
+        "effective_ttk_body": 3.669,
+        "effective_ttk_head": 1.223,
+        "damage_per_mag": 360,
+        "mag_dump_time": 8.562
+      },
+      "attachments": [],
+      "craft_cost": "2x Advanced Mechanical Components 3x Medium Gun Parts 7x Wires",
+      "craft_materials": {
+        "Advanced Mechanical Components": 2,
+        "Medium Gun Parts": 3,
+        "Wires": 7
+      },
+      "crafted_at": "Gunsmith II",
+      "craft_cost_source": "Blueprints page HTML table",
+      "craft_cost_previous": "Advanced Mechanical Components ×2, Medium Gun Parts ×3, Wires ×7",
+      "sell_price": 5000
+    },
+    {
+      "id": "il_toro",
+      "name": "IL Toro",
+      "type": "Pump-Action Shotgun",
+      "rarity": "Uncommon",
+      "description": "Has a large bullet spread, sharp falloff, and high damage output.",
+      "ammo_type": "Shotgun Ammo",
+      "firing_mode": "Pump-Action",
+      "arc_armor_penetration": "Weak",
+      "stats": {
+        "damage_body": 67.5,
+        "damage_head": 67.5,
+        "headshot_multiplier": 1,
+        "fire_rate": 1.02,
+        "mag_size": 8,
+        "reload_time": 3.33,
+        "effective_dps_body": 52.98,
+        "effective_dps_head": 52.98,
+        "cyclic_dps_body": 68.85,
+        "shots_to_kill_body": 3,
+        "shots_to_kill_head": 3,
+        "effective_ttk_body": 1.961,
+        "effective_ttk_head": 1.961,
+        "damage_per_mag": 540,
+        "mag_dump_time": 6.863,
+        "note": "Loads rounds individually."
+      },
+      "attachments": [],
+      "craft_cost": "5x Mechanical Components 6x Simple Gun Parts",
+      "craft_materials": {
+        "Mechanical Components": 5,
+        "Simple Gun Parts": 6
+      },
+      "crafted_at": "Gunsmith I",
+      "craft_cost_source": "Blueprints page HTML table",
+      "sell_price": 5000
+    },
+    {
+      "id": "burletta",
+      "name": "Burletta",
+      "type": "Pistol",
+      "rarity": "Uncommon",
+      "description": "Has decent damage output and accuracy.",
+      "ammo_type": "Light Ammo",
+      "firing_mode": "Semi-Automatic",
+      "arc_armor_penetration": "Very Weak",
+      "stats": {
+        "damage_body": 10,
+        "damage_head": 25,
+        "headshot_multiplier": 2.5,
+        "fire_rate": 6.88,
+        "mag_size": 12,
+        "reload_time": 1.5,
+        "effective_dps_body": 38.72,
+        "effective_dps_head": 96.81,
+        "cyclic_dps_body": 68.8,
+        "shots_to_kill_body": 15,
+        "shots_to_kill_head": 7,
+        "effective_ttk_body": 3.535,
+        "effective_ttk_head": 0.872,
+        "damage_per_mag": 120,
+        "mag_dump_time": 1.599
+      },
+      "attachments": [],
+      "craft_cost": "3x Mechanical Components 3x Simple Gun Parts",
+      "craft_materials": {
+        "Mechanical Components": 3,
+        "Simple Gun Parts": 3
+      },
+      "crafted_at": "Gunsmith I",
+      "craft_cost_source": "Blueprints page HTML table",
+      "sell_price": 5000
+    },
+    {
+      "id": "arpeggio",
+      "name": "Arpeggio",
+      "type": "Burst Rifle",
+      "rarity": "Uncommon",
+      "description": "Has decent damage output and accuracy.",
+      "ammo_type": "Medium Ammo",
+      "firing_mode": "3-Round Burst",
+      "arc_armor_penetration": "Moderate",
+      "stats": {
+        "damage_body": 9.5,
+        "damage_head": 26.125,
+        "headshot_multiplier": 2.75,
+        "fire_rate": 7.696,
+        "mag_size": 24,
+        "reload_time": 2.0,
+        "effective_dps_body": 45.7,
+        "effective_dps_head": 125.69,
+        "cyclic_dps_body": 73.11,
+        "shots_to_kill_body": 16,
+        "shots_to_kill_head": 6,
+        "effective_ttk_body": 1.949,
+        "effective_ttk_head": 0.65,
+        "damage_per_mag": 228,
+        "mag_dump_time": 2.989
+      },
+      "attachments": [],
+      "craft_cost": "Mechanical Components ×6, Simple Gun Parts ×6",
+      "craft_materials": {
+        "Mechanical Components": 6,
+        "Simple Gun Parts": 6
+      },
+      "crafted_at": "Gunsmith",
+      "craft_cost_source": "Copy of ARC RAIDERS ITEM MASTERSHEET.xlsx / Crafting sheet"
+    },
+    {
+      "id": "anvil",
+      "name": "Anvil",
+      "type": "Hand Cannon",
+      "rarity": "Uncommon",
+      "description": "Has high damage output and headshot damage, but slow handling.",
+      "ammo_type": "Heavy Ammo",
+      "firing_mode": "Single-Action",
+      "arc_armor_penetration": "Strong",
+      "stats": {
+        "damage_body": 40,
+        "damage_head": 100,
+        "headshot_multiplier": 2.5,
+        "fire_rate": 1.173,
+        "mag_size": 6,
+        "reload_time": 5.03,
+        "effective_dps_body": 25.82,
+        "effective_dps_head": 64.56,
+        "cyclic_dps_body": 46.9,
+        "shots_to_kill_body": 4,
+        "shots_to_kill_head": 2,
+        "effective_ttk_body": 2.559,
+        "effective_ttk_head": 0.853,
+        "damage_per_mag": 240,
+        "mag_dump_time": 4.264,
+        "note": "Loads rounds individually."
+      },
+      "attachments": [],
+      "craft_cost": "5x Mechanical Components 6x Simple Gun Parts",
+      "craft_materials": {
+        "Mechanical Components": 5,
+        "Simple Gun Parts": 6
+      },
+      "crafted_at": "Gunsmith I",
+      "craft_cost_source": "Blueprints page HTML table",
+      "craft_cost_previous": "Mechanical Components ×5, Simple Gun Parts ×6",
+      "sell_price": 5000
+    },
+    {
+      "id": "stitcher",
+      "name": "Stitcher",
+      "type": "SMG",
+      "rarity": "Common",
+      "description": "Deals good damage, but has quite a low fire-rate and can be hard to control.",
+      "ammo_type": "Light Ammo",
+      "firing_mode": "Fully-Automatic",
+      "arc_armor_penetration": "Very Weak",
+      "stats": {
+        "damage_body": 7,
+        "damage_head": 17.5,
+        "headshot_multiplier": 2.5,
+        "fire_rate": 11.18,
+        "mag_size": 20,
+        "reload_time": 1.8,
+        "effective_dps_body": 40.01,
+        "effective_dps_head": 100.02,
+        "cyclic_dps_body": 78.26,
+        "shots_to_kill_body": 21,
+        "shots_to_kill_head": 9,
+        "effective_ttk_body": 3.589,
+        "effective_ttk_head": 0.716,
+        "damage_per_mag": 140,
+        "mag_dump_time": 1.699
+      },
+      "attachments": [],
+      "craft_cost": "Metal Parts ×8, Rubber Parts ×4",
+      "craft_materials": {
+        "Metal Parts": 8,
+        "Rubber Parts": 4
+      },
+      "crafted_at": "Gunsmith",
+      "craft_cost_source": "Copy of ARC RAIDERS ITEM MASTERSHEET.xlsx / Crafting sheet"
+    },
+    {
+      "id": "kettle",
+      "name": "Kettle",
+      "type": "Semi-Auto Assault Rifle",
+      "rarity": "Common",
+      "description": "Quick and accurate, but has low bullet velocity and takes a long time to reload.",
+      "ammo_type": "Light Ammo",
+      "firing_mode": "Semi-Automatic",
+      "arc_armor_penetration": "Very Weak",
+      "stats": {
+        "damage_body": 10,
+        "damage_head": 25,
+        "headshot_multiplier": 2.5,
+        "fire_rate": 7.76,
+        "mag_size": 20,
+        "reload_time": 3.0,
+        "effective_dps_body": 36.71,
+        "effective_dps_head": 91.77,
+        "cyclic_dps_body": 77.6,
+        "shots_to_kill_body": 15,
+        "shots_to_kill_head": 7,
+        "effective_ttk_body": 1.804,
+        "effective_ttk_head": 0.773,
+        "damage_per_mag": 200,
+        "mag_dump_time": 2.448
+      },
+      "attachments": [],
+      "craft_cost": "Metal Parts ×6, Rubber Parts ×8",
+      "craft_materials": {
+        "Metal Parts": 6,
+        "Rubber Parts": 8
+      },
+      "crafted_at": "Gunsmith",
+      "craft_cost_source": "Copy of ARC RAIDERS ITEM MASTERSHEET.xlsx / Crafting sheet"
+    },
+    {
+      "id": "hairpin",
+      "name": "Hairpin",
+      "type": "Bolt-Action Pistol",
+      "rarity": "Common",
+      "description": "Has a built-in silencer. Great for stealth, but tricky in combat.",
+      "ammo_type": "Light Ammo",
+      "firing_mode": "Slide-Action",
+      "arc_armor_penetration": "Very Weak",
+      "stats": {
+        "damage_body": 20,
+        "damage_head": 50,
+        "headshot_multiplier": 2.5,
+        "fire_rate": 1.17,
+        "mag_size": 8,
+        "reload_time": 1.8,
+        "effective_dps_body": 20.56,
+        "effective_dps_head": 51.39,
+        "cyclic_dps_body": 23.4,
+        "shots_to_kill_body": 8,
+        "shots_to_kill_head": 4,
+        "effective_ttk_body": 5.983,
+        "effective_ttk_head": 2.564,
+        "damage_per_mag": 160,
+        "mag_dump_time": 5.983
+      },
+      "attachments": [],
+      "craft_cost": "Metal Parts ×2, Plastic Parts ×5",
+      "craft_materials": {
+        "Metal Parts": 2,
+        "Plastic Parts": 5
+      },
+      "crafted_at": "Gunsmith",
+      "craft_cost_source": "Copy of ARC RAIDERS ITEM MASTERSHEET.xlsx / Crafting sheet"
+    },
+    {
+      "id": "ferro",
+      "name": "Ferro",
+      "type": "Break-Action Rifle",
+      "rarity": "Common",
+      "description": "Packs a punch, but must be reloaded between every shot.",
+      "ammo_type": "Heavy Ammo",
+      "firing_mode": "Break-Action",
+      "arc_armor_penetration": "Strong",
+      "stats": {
+        "damage_body": 40,
+        "damage_head": 100,
+        "headshot_multiplier": 2.5,
+        "fire_rate": 0.5,
+        "mag_size": 1,
+        "reload_time": 1.726,
+        "effective_dps_body": 17.97,
+        "effective_dps_head": 44.92,
+        "cyclic_dps_body": null,
+        "shots_to_kill_body": 4,
+        "shots_to_kill_head": 2,
+        "effective_ttk_body": 6.679,
+        "effective_ttk_head": 2.226,
+        "damage_per_mag": 40,
+        "mag_dump_time": 0
+      },
+      "attachments": [],
+      "craft_cost": "Metal Parts ×5, Rubber Parts ×2",
+      "craft_materials": {
+        "Metal Parts": 5,
+        "Rubber Parts": 2
+      },
+      "crafted_at": "Gunsmith",
+      "craft_cost_source": "Copy of ARC RAIDERS ITEM MASTERSHEET.xlsx / Crafting sheet"
+    },
+    {
+      "id": "rattler",
+      "name": "Rattler",
+      "type": "Assault Rifle",
+      "rarity": "Common",
+      "description": "A cheap offensive option, but has to be reloaded 2 bullets at a time.",
+      "ammo_type": "Medium Ammo",
+      "firing_mode": "Fully-Automatic",
+      "arc_armor_penetration": "Moderate",
+      "stats": {
+        "damage_body": 9,
+        "damage_head": 18,
+        "headshot_multiplier": 2,
+        "fire_rate": 8.5,
+        "mag_size": 22,
+        "reload_time": 6.446,
+        "effective_dps_body": 22.21,
+        "effective_dps_head": 44.41,
+        "cyclic_dps_body": 76.5,
+        "shots_to_kill_body": 16,
+        "shots_to_kill_head": 9,
+        "effective_ttk_body": 1.765,
+        "effective_ttk_head": 0.941,
+        "damage_per_mag": 198,
+        "mag_dump_time": 2.471,
+        "note": "Loads rounds individually."
+      },
+      "attachments": [],
+      "craft_cost": "Metal Parts ×16, Rubber Parts ×12",
+      "craft_materials": {
+        "Metal Parts": 16,
+        "Rubber Parts": 12
+      },
+      "crafted_at": "Gunsmith",
+      "craft_cost_source": "Copy of ARC RAIDERS ITEM MASTERSHEET.xlsx / Crafting sheet"
+    }
+  ],
+  "shields": [
+    {
+      "id": "light_shield",
+      "name": "Light Shield",
+      "description": "A lightweight shield that offers limited protection without severely impacting mobility.",
+      "shield_charge": 40,
+      "damage_mitigation_percent": 40,
+      "movement_penalty_percent": 0,
+      "effective_hp": 116,
+      "weight_kg": 5,
+      "trader": "Lance",
+      "durability_note": "Breaks after 5x Shield Rechargers (20% durability per full shield damaged)",
+      "compatible_with_all_augments": true,
+      "craft_cost": "ARC Alloy ×2, Plastic Parts ×4",
+      "repair_cost_50pct": "4x Plastic Parts",
+      "recycle_yields": "4x Plastic Parts",
+      "craft_cost_previous": "1x ARC Circuitry, 4x Battery",
+      "craft_materials": {
+        "ARC Alloy": 2,
+        "Plastic Parts": 4
+      },
+      "crafted_at": "Gear Bench I",
+      "rarity": "Uncommon",
+      "craft_cost_source": "Copy of ARC RAIDERS ITEM MASTERSHEET.xlsx / Crafting sheet"
+    },
+    {
+      "id": "medium_shield",
+      "name": "Medium Shield",
+      "description": "A standard shield that offers fair protection at a moderate cost to mobility.",
+      "shield_charge": 70,
+      "damage_mitigation_percent": 42.5,
+      "movement_penalty_percent": 5,
+      "effective_hp": 129.75,
+      "weight_kg": 7,
+      "trader": "Lance",
+      "durability_note": "Breaks after 5x Shield Rechargers (35% durability per full shield damaged)",
+      "compatible_augments": [
+        "Tactical MK.1",
+        "Combat MK.1",
+        "Tactical MK.2",
+        "Combat MK.2",
+        "Tactical MK.3 (Healing)",
+        "Combat MK.3 (Aggressive)"
+      ],
+      "craft_cost": "Battery ×4, ARC Circuitry ×1",
+      "repair_cost_50pct": "1x ARC Circuitry, 1x Battery",
+      "recycle_yields": "1x ARC Circuitry",
+      "craft_cost_previous": "1x ARC Circuitry, 4x Battery",
+      "craft_materials": {
+        "Battery": 4,
+        "ARC Circuitry": 1
+      },
+      "crafted_at": "Gear Bench II",
+      "rarity": "Rare",
+      "craft_cost_source": "Copy of ARC RAIDERS ITEM MASTERSHEET.xlsx / Crafting sheet"
+    },
+    {
+      "id": "heavy_shield",
+      "name": "Heavy Shield",
+      "description": "A heavy shield that blocks a large portion of incoming damage, but carries a significant cost to mobility.",
+      "shield_charge": 80,
+      "damage_mitigation_percent": 52.5,
+      "movement_penalty_percent": 15,
+      "effective_hp": 142,
+      "weight_kg": 9,
+      "trader": "Lance",
+      "durability_note": "Breaks after 5x Shield Rechargers (40% durability per full shield damaged)",
+      "compatible_augments": [
+        "Combat MK.2",
+        "Combat MK.3 (Aggressive)",
+        "Tactical MK.3 (Defensive)"
+      ],
+      "craft_cost": "Power Rod ×1, Voltage Converter ×2",
+      "repair_cost_50pct": "2x ARC Circuitry, 1x Voltage Converter",
+      "recycle_yields": "2x ARC Circuitry, 1x Voltage Converter",
+      "note": "HOLE: Tactical MK.3 (Defensive) compatible augment has no entry in Augments wiki page.",
+      "craft_cost_previous": "1x Power Rod, 2x Voltage Converter",
+      "craft_materials": {
+        "Power Rod": 1,
+        "Voltage Converter": 2
+      },
+      "crafted_at": "Gear Bench III",
+      "rarity": "Epic",
+      "craft_cost_source": "Copy of ARC RAIDERS ITEM MASTERSHEET.xlsx / Crafting sheet"
+    }
+  ],
+  "augments": [
+    {
+      "id": "free_loadout",
+      "name": "Free Loadout Augment",
+      "description": "Basic augment for rookie Raiders, offering slightly more backpack space and carry capacity.",
+      "backpack_slots": 14,
+      "weight_limit_kg": 35,
+      "safe_pocket_slots": 0,
+      "quick_use_slots": 4,
+      "shield_compatibility": [
+        "Light"
+      ],
+      "weapon_slots": 2,
+      "additional_slots": null,
+      "crafting": null,
+      "trader": null
+    },
+    {
+      "id": "looting_mk1",
+      "name": "Looting MK.1",
+      "description": "Basic looting augment. More backpack slots and weight capacity, but low defensive and tactical capability.",
+      "backpack_slots": 18,
+      "weight_limit_kg": 50,
+      "safe_pocket_slots": 1,
+      "quick_use_slots": 4,
+      "shield_compatibility": [
+        "Light"
+      ],
+      "weapon_slots": 2,
+      "additional_slots": null,
+      "crafting": "Gear Bench Level 1, Workbench Level 1",
+      "trader": "Lance",
+      "craft_cost": "Plastic Parts ×6, Rubber Parts ×6",
+      "craft_materials": {
+        "Plastic Parts": 6,
+        "Rubber Parts": 6
+      },
+      "crafted_at": "Gear Bench I",
+      "rarity": "Uncommon",
+      "craft_cost_source": "Copy of ARC RAIDERS ITEM MASTERSHEET.xlsx / Crafting sheet"
+    },
+    {
+      "id": "tactical_mk1",
+      "name": "Tactical MK.1",
+      "description": "Basic tactical augment. More Quick Use slots for more tactical choice, but limited survivability and slightly lower looting potential.",
+      "backpack_slots": 15,
+      "weight_limit_kg": 40,
+      "safe_pocket_slots": 1,
+      "quick_use_slots": 5,
+      "shield_compatibility": [
+        "Light",
+        "Medium"
+      ],
+      "weapon_slots": 2,
+      "additional_slots": null,
+      "crafting": "Gear Bench Level 1",
+      "trader": "Lance",
+      "craft_cost": "Plastic Parts ×6, Rubber Parts ×6",
+      "craft_materials": {
+        "Plastic Parts": 6,
+        "Rubber Parts": 6
+      },
+      "crafted_at": "Gear Bench I",
+      "rarity": "Uncommon",
+      "craft_cost_source": "Copy of ARC RAIDERS ITEM MASTERSHEET.xlsx / Crafting sheet"
+    },
+    {
+      "id": "combat_mk1",
+      "name": "Combat MK.1",
+      "description": "Basic combat augment. Supports stronger shields, but with limited backpack capacity and Quick Use slots.",
+      "backpack_slots": 16,
+      "weight_limit_kg": 45,
+      "safe_pocket_slots": 1,
+      "quick_use_slots": 4,
+      "shield_compatibility": [
+        "Light",
+        "Medium"
+      ],
+      "weapon_slots": 2,
+      "additional_slots": null,
+      "crafting": "Gear Bench Level 1",
+      "trader": "Lance",
+      "craft_cost": "Plastic Parts ×6, Rubber Parts ×6",
+      "craft_materials": {
+        "Plastic Parts": 6,
+        "Rubber Parts": 6
+      },
+      "crafted_at": "Gear Bench I",
+      "rarity": "Uncommon",
+      "craft_cost_source": "Copy of ARC RAIDERS ITEM MASTERSHEET.xlsx / Crafting sheet"
+    },
+    {
+      "id": "looting_mk2",
+      "name": "Looting MK.2",
+      "description": "Significantly increases looting potential; adds slots for trinkets. Automatically throws off attached Ticks after 1s.",
+      "backpack_slots": 22,
+      "weight_limit_kg": 60,
+      "safe_pocket_slots": 2,
+      "quick_use_slots": 4,
+      "shield_compatibility": [
+        "Light"
+      ],
+      "weapon_slots": 2,
+      "additional_slots": "3x Trinket",
+      "crafting": "Gear Bench Level 2",
+      "trader": "Lance",
+      "craft_cost": "Electrical Components ×2, Magnet ×3",
+      "craft_materials": {
+        "Electrical Components": 2,
+        "Magnet": 3
+      },
+      "crafted_at": "Gear Bench II",
+      "rarity": "Rare",
+      "craft_cost_source": "Copy of ARC RAIDERS ITEM MASTERSHEET.xlsx / Crafting sheet"
+    },
+    {
+      "id": "tactical_mk2",
+      "name": "Tactical MK.2",
+      "description": "Adds more backpack space and an extra utility item slot. Upon Shield break, deploys a small smoke grenade. Has a fixed cooldown.",
+      "backpack_slots": 17,
+      "weight_limit_kg": 45,
+      "safe_pocket_slots": 1,
+      "quick_use_slots": 5,
+      "shield_compatibility": [
+        "Light",
+        "Medium"
+      ],
+      "weapon_slots": 2,
+      "additional_slots": "1x Utility",
+      "crafting": "Gear Bench Level 2",
+      "trader": "Lance",
+      "craft_cost": "Electrical Components ×2, Magnet ×3",
+      "craft_materials": {
+        "Electrical Components": 2,
+        "Magnet": 3
+      },
+      "crafted_at": "Gear Bench II",
+      "rarity": "Rare",
+      "craft_cost_source": "Copy of ARC RAIDERS ITEM MASTERSHEET.xlsx / Crafting sheet"
+    },
+    {
+      "id": "combat_mk2",
+      "name": "Combat MK.2",
+      "description": "A combat augment more focused on maneuverability than absorbing damage. Restores 1 health every 5 seconds. When damage is taken, the effect is paused for 30 seconds.",
+      "backpack_slots": 18,
+      "weight_limit_kg": 55,
+      "safe_pocket_slots": 1,
+      "quick_use_slots": 4,
+      "shield_compatibility": [
+        "Light",
+        "Medium",
+        "Heavy"
+      ],
+      "weapon_slots": 2,
+      "additional_slots": "1x Grenade",
+      "crafting": "Gear Bench Level 2",
+      "trader": "Lance",
+      "craft_cost": "Electrical Components ×2, Magnet ×3",
+      "craft_materials": {
+        "Electrical Components": 2,
+        "Magnet": 3
+      },
+      "crafted_at": "Gear Bench II",
+      "rarity": "Rare",
+      "craft_cost_source": "Copy of ARC RAIDERS ITEM MASTERSHEET.xlsx / Crafting sheet"
+    },
+    {
+      "id": "looting_mk3_survivor",
+      "name": "Looting MK.3 (Survivor)",
+      "description": "A heavy duty mule augment. Large weight capacity and large backpack space.",
+      "backpack_slots": 20,
+      "weight_limit_kg": 80,
+      "safe_pocket_slots": 3,
+      "quick_use_slots": 5,
+      "shield_compatibility": [
+        "Light",
+        "Medium"
+      ],
+      "weapon_slots": 2,
+      "additional_slots": "1x Utility",
+      "crafting": "Gear Bench Level 3",
+      "trader": null,
+      "craft_cost": "2x Advanced Electrical Components 3x Processor",
+      "craft_materials": {
+        "Advanced Electrical Components": 2,
+        "Processor": 3
+      },
+      "crafted_at": "Gear Bench III",
+      "rarity": "Epic",
+      "craft_cost_source": "Blueprints page HTML table",
+      "craft_cost_previous": "Advanced Electrical Components ×2, Processor ×3",
+      "sell_price": 5000
+    },
+    {
+      "id": "looting_mk3_cautious",
+      "name": "Looting MK.3 (Cautious)",
+      "description": "Upon Shield break, automatically administers a weak Adrenaline Shot. Has a fixed cooldown.",
+      "backpack_slots": 24,
+      "weight_limit_kg": 70,
+      "safe_pocket_slots": 2,
+      "quick_use_slots": 5,
+      "shield_compatibility": [
+        "Light"
+      ],
+      "weapon_slots": 2,
+      "additional_slots": null,
+      "crafting": "Gear Bench Level 3",
+      "trader": null,
+      "note": "HOLE: additional_slots field blank in source.",
+      "craft_cost": "2x Advanced Electrical Components 3x Processor",
+      "craft_materials": {
+        "Advanced Electrical Components": 2,
+        "Processor": 3
+      },
+      "crafted_at": "Gear Bench III",
+      "rarity": "Epic",
+      "craft_cost_source": "Blueprints page HTML table",
+      "craft_cost_previous": "Advanced Electrical Components ×2, Processor ×3",
+      "sell_price": 5000
+    },
+    {
+      "id": "looting_mk3_safekeeper",
+      "name": "Looting MK.3 (Safekeeper)",
+      "description": "A looting augment that trades weight and utility for increased looting potential. Safe Pocket allows any item to be stored.",
+      "backpack_slots": 18,
+      "weight_limit_kg": 65,
+      "safe_pocket_slots": 1,
+      "quick_use_slots": 4,
+      "shield_compatibility": [
+        "Light",
+        "Medium",
+        "Heavy"
+      ],
+      "weapon_slots": 2,
+      "additional_slots": "2x Trinket",
+      "crafting": null,
+      "trader": null,
+      "note": "HOLE: Crafting recipe not listed in source.",
+      "craft_cost": "2x Advanced Electrical Components 3x Processor",
+      "craft_materials": {
+        "Advanced Electrical Components": 2,
+        "Processor": 3
+      },
+      "crafted_at": "Gear Bench III",
+      "rarity": "Epic",
+      "craft_cost_source": "Blueprints page HTML table",
+      "craft_cost_previous": "Advanced Electrical Components ×2, Processor ×3",
+      "sell_price": 5000
+    },
+    {
+      "id": "tactical_mk3_healing",
+      "name": "Tactical MK.3 (Healing)",
+      "description": "A healing-focused augment. When revived from being downed, releases a healing cloud restoring 20 health over 10 seconds (30s cooldown).",
+      "backpack_slots": 16,
+      "weight_limit_kg": 55,
+      "safe_pocket_slots": 3,
+      "quick_use_slots": 4,
+      "shield_compatibility": [
+        "Light",
+        "Medium"
+      ],
+      "weapon_slots": 2,
+      "additional_slots": "3x Medical",
+      "crafting": "Gear Bench Level 3",
+      "trader": null,
+      "craft_cost": "2x Advanced Electrical Components 3x Processor",
+      "craft_materials": {
+        "Advanced Electrical Components": 2,
+        "Processor": 3
+      },
+      "crafted_at": "Gear Bench III",
+      "craft_cost_source": "Blueprints page HTML table",
+      "sell_price": 5000
+    },
+    {
+      "id": "tactical_mk3_revival",
+      "name": "Tactical MK.3 (Revival)",
+      "description": "Restores 1 health every 5 seconds (paused 30s on damage). Integrated defibrillator with 240s cooldown. Cannot be dropped or removed.",
+      "backpack_slots": 16,
+      "weight_limit_kg": 65,
+      "safe_pocket_slots": 2,
+      "quick_use_slots": 5,
+      "shield_compatibility": [
+        "Light"
+      ],
+      "weapon_slots": 2,
+      "additional_slots": "1x Integrated Defib",
+      "crafting": "Gear Bench Level 3",
+      "trader": null,
+      "craft_cost": "2x Advanced Electrical Components 3x Processor",
+      "craft_materials": {
+        "Advanced Electrical Components": 2,
+        "Processor": 3
+      },
+      "crafted_at": "Gear Bench III",
+      "craft_cost_source": "Blueprints page HTML table",
+      "sell_price": 5000
+    },
+    {
+      "id": "tactical_mk3_defensive",
+      "name": "Tactical MK.3 (Defensive)",
+      "description": null,
+      "backpack_slots": null,
+      "weight_limit_kg": null,
+      "safe_pocket_slots": null,
+      "quick_use_slots": null,
+      "shield_compatibility": [
+        "Heavy"
+      ],
+      "weapon_slots": null,
+      "additional_slots": null,
+      "crafting": null,
+      "trader": null,
+      "note": "HOLE: Referenced in Shields page as Heavy Shield compatible but has NO entry in the Augments wiki page. All stats unknown.",
+      "craft_cost": "2x Advanced Electrical Components 3x Processor",
+      "craft_materials": {
+        "Advanced Electrical Components": 2,
+        "Processor": 3
+      },
+      "crafted_at": "Gear Bench III",
+      "craft_cost_source": "Blueprints page HTML table",
+      "sell_price": 5000
+    },
+    {
+      "id": "combat_mk3_aggressive",
+      "name": "Combat MK.3 (Aggressive)",
+      "description": "Improved Combat MK.2. Restores 2 health every 5 seconds (paused 30s on damage). Extra grenade slots.",
+      "backpack_slots": 18,
+      "weight_limit_kg": 64,
+      "safe_pocket_slots": 1,
+      "quick_use_slots": 4,
+      "shield_compatibility": [
+        "Light",
+        "Medium",
+        "Heavy"
+      ],
+      "weapon_slots": 2,
+      "additional_slots": "2x Grenade",
+      "crafting": "Gear Bench Level 3",
+      "trader": null,
+      "craft_cost": "2x Advanced Electrical Components 3x Processor",
+      "craft_materials": {
+        "Advanced Electrical Components": 2,
+        "Processor": 3
+      },
+      "crafted_at": "Gear Bench III",
+      "craft_cost_source": "Blueprints page HTML table",
+      "sell_price": 5000
+    }
+  ],
+  "attachments": [
+    {
+      "id": "vertical_grip_1",
+      "name": "Vertical Grip I",
+      "tier": 1,
+      "slot": "grip",
+      "effects": [
+        "20% Reduced Vertical Recoil"
+      ],
+      "craft_cost": "Plastic Parts ×6, Duct Tape ×1",
+      "trader_price": 1920,
+      "sell_price": 640,
+      "recycles": "6x Plastic Parts",
+      "craft_cost_previous": "6x Plastic Parts, 1x Duct Tape",
+      "craft_materials": {
+        "Plastic Parts": 6,
+        "Duct Tape": 1
+      },
+      "crafted_at": "Gunsmith",
+      "rarity": "Common",
+      "craft_cost_source": "Copy of ARC RAIDERS ITEM MASTERSHEET.xlsx / Crafting sheet"
+    },
+    {
+      "id": "angled_grip_1",
+      "name": "Angled Grip I",
+      "tier": 1,
+      "slot": "grip",
+      "effects": [
+        "20% Reduced Horizontal Recoil"
+      ],
+      "craft_cost": "Plastic Parts ×6, Duct Tape ×1",
+      "trader_price": 1920,
+      "sell_price": 640,
+      "recycles": "6x Plastic Parts",
+      "craft_cost_previous": "6x Plastic Parts, 1x Duct Tape",
+      "craft_materials": {
+        "Plastic Parts": 6,
+        "Duct Tape": 1
+      },
+      "crafted_at": "Gunsmith",
+      "rarity": "Common",
+      "craft_cost_source": "Copy of ARC RAIDERS ITEM MASTERSHEET.xlsx / Crafting sheet"
+    },
+    {
+      "id": "stable_stock_1",
+      "name": "Stable Stock I",
+      "tier": 1,
+      "slot": "stock",
+      "effects": [
+        "20% Reduced Recoil Recovery Time",
+        "20% Reduced Dispersion Recovery Time"
+      ],
+      "craft_cost": "7x Rubber Parts, 1x Duct Tape",
+      "trader_price": 1920,
+      "sell_price": 640,
+      "recycles": "6x Rubber Parts",
+      "craft_materials": {
+        "Rubber Parts": 7,
+        "Duct Tape": 1
+      },
+      "craft_cost_source": "existing JSON craft_cost/craft_recipe string"
+    },
+    {
+      "id": "muzzle_brake_1",
+      "name": "Muzzle Brake I",
+      "tier": 1,
+      "slot": "muzzle",
+      "effects": [
+        "15% Reduced Vertical Recoil",
+        "15% Reduced Horizontal Recoil"
+      ],
+      "craft_cost": "Metal Parts ×6, Wire ×1",
+      "trader_price": 1920,
+      "sell_price": 640,
+      "recycles": "5x Metal Parts",
+      "craft_cost_previous": "6x Metal Parts, 1x Wires",
+      "craft_materials": {
+        "Metal Parts": 6,
+        "Wires": 1
+      },
+      "crafted_at": "Gunsmith",
+      "rarity": "Common",
+      "craft_cost_source": "Copy of ARC RAIDERS ITEM MASTERSHEET.xlsx / Crafting sheet"
+    },
+    {
+      "id": "compensator_1",
+      "name": "Compensator I",
+      "tier": 1,
+      "slot": "muzzle",
+      "effects": [
+        "20% Reduced Per-Shot Dispersion",
+        "10% Reduced Max Shot Dispersion"
+      ],
+      "craft_cost": "Metal Parts ×6, Wire ×1",
+      "trader_price": 1920,
+      "sell_price": 640,
+      "recycles": "5x Metal Parts",
+      "craft_cost_previous": "6x Metal Parts, 1x Wires",
+      "craft_materials": {
+        "Metal Parts": 6,
+        "Wires": 1
+      },
+      "crafted_at": "Gunsmith",
+      "rarity": "Common",
+      "craft_cost_source": "Copy of ARC RAIDERS ITEM MASTERSHEET.xlsx / Crafting sheet"
+    },
+    {
+      "id": "shotgun_choke_1",
+      "name": "Shotgun Choke I",
+      "tier": 1,
+      "slot": "muzzle",
+      "effects": [
+        "10% Reduced Base Dispersion"
+      ],
+      "craft_cost": "Metal Parts ×6, Wire ×1",
+      "trader_price": 1920,
+      "sell_price": 640,
+      "recycles": "5x Metal Parts",
+      "craft_cost_previous": "6x Metal Parts, 1x Wires",
+      "craft_materials": {
+        "Metal Parts": 6,
+        "Wires": 1
+      },
+      "crafted_at": "Gunsmith",
+      "rarity": "Common",
+      "craft_cost_source": "Copy of ARC RAIDERS ITEM MASTERSHEET.xlsx / Crafting sheet"
+    },
+    {
+      "id": "ext_light_mag_1",
+      "name": "Extended Light Mag I",
+      "tier": 1,
+      "slot": "magazine",
+      "effects": [
+        "+5 Magazine Size"
+      ],
+      "craft_cost": "Plastic Parts ×6, Steel Spring ×1",
+      "trader_price": 1920,
+      "sell_price": 640,
+      "recycles": "6x Plastic Parts",
+      "craft_cost_previous": "6x Plastic Parts, 1x Steel Spring",
+      "craft_materials": {
+        "Plastic Parts": 6,
+        "Steel Spring": 1
+      },
+      "crafted_at": "Gunsmith",
+      "rarity": "Common",
+      "craft_cost_source": "Copy of ARC RAIDERS ITEM MASTERSHEET.xlsx / Crafting sheet"
+    },
+    {
+      "id": "ext_medium_mag_1",
+      "name": "Extended Medium Mag I",
+      "tier": 1,
+      "slot": "magazine",
+      "effects": [
+        "+4 Magazine Size"
+      ],
+      "craft_cost": "Plastic Parts ×6, Steel Spring ×1",
+      "trader_price": 1920,
+      "sell_price": 640,
+      "recycles": "6x Plastic Parts",
+      "craft_cost_previous": "6x Plastic Parts, 1x Steel Spring",
+      "craft_materials": {
+        "Plastic Parts": 6,
+        "Steel Spring": 1
+      },
+      "crafted_at": "Gunsmith",
+      "rarity": "Common",
+      "craft_cost_source": "Copy of ARC RAIDERS ITEM MASTERSHEET.xlsx / Crafting sheet"
+    },
+    {
+      "id": "ext_shotgun_mag_1",
+      "name": "Extended Shotgun Mag I",
+      "tier": 1,
+      "slot": "magazine",
+      "effects": [
+        "+2 Magazine Size"
+      ],
+      "craft_cost": "Plastic Parts ×6, Steel Spring ×1",
+      "trader_price": 1920,
+      "sell_price": 640,
+      "recycles": "6x Plastic Parts",
+      "craft_cost_previous": "6x Plastic Parts, 1x Steel Spring",
+      "craft_materials": {
+        "Plastic Parts": 6,
+        "Steel Spring": 1
+      },
+      "crafted_at": "Gunsmith",
+      "rarity": "Common",
+      "craft_cost_source": "Copy of ARC RAIDERS ITEM MASTERSHEET.xlsx / Crafting sheet"
+    },
+    {
+      "id": "vertical_grip_2",
+      "name": "Vertical Grip II",
+      "tier": 2,
+      "slot": "grip",
+      "effects": [
+        "30% Reduced Vertical Recoil"
+      ],
+      "craft_cost": "2x Mechanical Components 3x Duct Tape",
+      "trader_price": null,
+      "sell_price": 5000,
+      "recycles": "1x Mechanical Components, 1x Duct Tape",
+      "craft_cost_previous": "2x Mechanical Components, 3x Duct Tape",
+      "craft_materials": {
+        "Mechanical Components": 2,
+        "Duct Tape": 3
+      },
+      "crafted_at": "Gunsmith II",
+      "craft_cost_source": "Blueprints page HTML table",
+      "sell_price_previous": 2000
+    },
+    {
+      "id": "angled_grip_2",
+      "name": "Angled Grip II",
+      "tier": 2,
+      "slot": "grip",
+      "effects": [
+        "30% Reduced Horizontal Recoil"
+      ],
+      "craft_cost": "2x Mechanical Components 3x Duct Tape",
+      "trader_price": null,
+      "sell_price": 5000,
+      "recycles": "1x Mechanical Components, 1x Duct Tape",
+      "note": "HOLE: Craft cost not listed.",
+      "craft_materials": {
+        "Mechanical Components": 2,
+        "Duct Tape": 3
+      },
+      "crafted_at": "Gunsmith II",
+      "craft_cost_source": "Blueprints page HTML table",
+      "sell_price_previous": 2000
+    },
+    {
+      "id": "stable_stock_2",
+      "name": "Stable Stock II",
+      "tier": 2,
+      "slot": "stock",
+      "effects": [
+        "35% Reduced Recoil Recovery Time",
+        "35% Reduced Dispersion Recovery Time"
+      ],
+      "craft_cost": "2x Mechanical Components 3x Duct Tape",
+      "trader_price": null,
+      "sell_price": 5000,
+      "recycles": "1x Mechanical Components, 1x Duct Tape",
+      "craft_cost_previous": "2x Mechanical Components, 3x Duct Tape",
+      "craft_materials": {
+        "Mechanical Components": 2,
+        "Duct Tape": 3
+      },
+      "crafted_at": "Gunsmith II",
+      "rarity": "Uncommon",
+      "craft_cost_source": "Blueprints page HTML table",
+      "sell_price_previous": 2000
+    },
+    {
+      "id": "muzzle_brake_2",
+      "name": "Muzzle Brake II",
+      "tier": 2,
+      "slot": "muzzle",
+      "effects": [
+        "20% Reduced Vertical Recoil",
+        "20% Reduced Horizontal Recoil"
+      ],
+      "craft_cost": "2x Mechanical Components 4x Wires",
+      "trader_price": null,
+      "sell_price": 5000,
+      "recycles": "1x Mechanical Components, 1x Wires",
+      "note": "HOLE: Craft cost not listed.",
+      "craft_materials": {
+        "Mechanical Components": 2,
+        "Wires": 4
+      },
+      "crafted_at": "Gunsmith II",
+      "craft_cost_source": "Blueprints page HTML table",
+      "sell_price_previous": 2000
+    },
+    {
+      "id": "silencer_1",
+      "name": "Silencer I",
+      "tier": 2,
+      "slot": "muzzle",
+      "effects": [
+        "20% Reduced Noise"
+      ],
+      "craft_cost": "2x Mechanical Components 4x Wires",
+      "trader_price": null,
+      "sell_price": 5000,
+      "recycles": "1x Mechanical Components, 1x Wires",
+      "note": "HOLE: Craft cost not listed.",
+      "craft_materials": {
+        "Mechanical Components": 2,
+        "Wires": 4
+      },
+      "crafted_at": "Gunsmith II",
+      "craft_cost_source": "Blueprints page HTML table",
+      "sell_price_previous": 2000
+    },
+    {
+      "id": "shotgun_choke_2",
+      "name": "Shotgun Choke II",
+      "tier": 2,
+      "slot": "muzzle",
+      "effects": [
+        "20% Reduced Base Dispersion"
+      ],
+      "craft_cost": "2x Mechanical Components 4x Wires",
+      "trader_price": null,
+      "sell_price": 5000,
+      "recycles": "1x Mechanical Components, 1x Wires",
+      "craft_cost_previous": "2x Mechanical Components, 4x Wires",
+      "craft_materials": {
+        "Mechanical Components": 2,
+        "Wires": 4
+      },
+      "crafted_at": "Gunsmith II",
+      "craft_cost_source": "Blueprints page HTML table",
+      "sell_price_previous": 2000
+    },
+    {
+      "id": "ext_light_mag_2",
+      "name": "Extended Light Mag II",
+      "tier": 2,
+      "slot": "magazine",
+      "effects": [
+        "+10 Magazine Size"
+      ],
+      "craft_cost": "2x Mechanical Components 3x Steel Spring",
+      "trader_price": 6000,
+      "sell_price": 5000,
+      "recycles": "1x Mechanical Components, 1x Steel Spring",
+      "craft_cost_previous": "2x Mechanical Components, 3x Steel Spring",
+      "craft_materials": {
+        "Mechanical Components": 2,
+        "Steel Spring": 3
+      },
+      "crafted_at": "Gunsmith II",
+      "craft_cost_source": "Blueprints page HTML table",
+      "sell_price_previous": 2000
+    },
+    {
+      "id": "compensator_2",
+      "name": "Compensator II",
+      "tier": 2,
+      "slot": "muzzle",
+      "effects": [
+        "40% Reduced Per-Shot Dispersion",
+        "40% Reduced Max-Shot Dispersion"
+      ],
+      "craft_cost": "2x Mechanical Components 4x Wires",
+      "trader_price": null,
+      "sell_price": 5000,
+      "recycles": "1x Mechanical Components, 1x Wires",
+      "craft_cost_previous": "2x Mechanical Components, 4x Wires",
+      "craft_materials": {
+        "Mechanical Components": 2,
+        "Wires": 4
+      },
+      "crafted_at": "Gunsmith II",
+      "craft_cost_source": "Blueprints page HTML table",
+      "sell_price_previous": 2000
+    },
+    {
+      "id": "ext_medium_mag_2",
+      "name": "Extended Medium Mag II",
+      "tier": 2,
+      "slot": "magazine",
+      "effects": [
+        "+8 Magazine Size"
+      ],
+      "craft_cost": "2x Mechanical Components 3x Steel Spring",
+      "trader_price": null,
+      "sell_price": 5000,
+      "recycles": "1x Mechanical Components, 1x Steel Spring",
+      "note": "HOLE: Craft cost not listed.",
+      "craft_materials": {
+        "Mechanical Components": 2,
+        "Steel Spring": 3
+      },
+      "crafted_at": "Gunsmith II",
+      "craft_cost_source": "Blueprints page HTML table",
+      "sell_price_previous": 2000
+    },
+    {
+      "id": "ext_shotgun_mag_2",
+      "name": "Extended Shotgun Mag II",
+      "tier": 2,
+      "slot": "magazine",
+      "effects": [
+        "+4 Magazine Size"
+      ],
+      "craft_cost": "2x Mechanical Components 3x Steel Spring",
+      "trader_price": null,
+      "sell_price": 5000,
+      "recycles": "1x Mechanical Components, 1x Steel Spring",
+      "craft_cost_previous": "2x Mechanical Components, 3x Steel Spring",
+      "craft_materials": {
+        "Mechanical Components": 2,
+        "Steel Spring": 3
+      },
+      "crafted_at": "Gunsmith II",
+      "craft_cost_source": "Blueprints page HTML table",
+      "sell_price_previous": 2000
+    },
+    {
+      "id": "vertical_grip_3",
+      "name": "Vertical Grip III",
+      "tier": 3,
+      "slot": "grip",
+      "effects": [
+        "40% Reduced Vertical Recoil",
+        "30% Reduced ADS Speed"
+      ],
+      "craft_cost": "2x Mod Components 5x Duct Tape",
+      "trader_price": null,
+      "sell_price": 5000,
+      "recycles": "2x Mechanical Components, 2x Duct Tape",
+      "craft_cost_previous": "2x Mod Components, 5x Duct Tape",
+      "craft_materials": {
+        "Mod Components": 2,
+        "Duct Tape": 5
+      },
+      "crafted_at": "Gunsmith III",
+      "craft_cost_source": "Blueprints page HTML table"
+    },
+    {
+      "id": "angled_grip_3",
+      "name": "Angled Grip III",
+      "tier": 3,
+      "slot": "grip",
+      "effects": [
+        "40% Reduced Horizontal Recoil",
+        "30% Reduced ADS Speed"
+      ],
+      "craft_cost": "2x Mod Components 5x Duct Tape",
+      "trader_price": 15000,
+      "sell_price": 5000,
+      "recycles": "1x Mod Components, 2x Duct Tape",
+      "craft_cost_previous": "2x Mod Components, 5x Duct Tape",
+      "craft_materials": {
+        "Mod Components": 2,
+        "Duct Tape": 5
+      },
+      "crafted_at": "Gunsmith III",
+      "craft_cost_source": "Blueprints page HTML table"
+    },
+    {
+      "id": "stable_stock_3",
+      "name": "Stable Stock III",
+      "tier": 3,
+      "slot": "stock",
+      "effects": [
+        "50% Reduced Recoil Recovery Time",
+        "50% Reduced Dispersion Recovery Time",
+        "20% Increased Equip Time",
+        "20% Increased Unequip Time"
+      ],
+      "craft_cost": "2x Mod Components 5x Duct Tape",
+      "trader_price": null,
+      "sell_price": 5000,
+      "recycles": "1x Mod Components, 2x Duct Tape",
+      "craft_cost_previous": "2x Mod Components, 5x Duct Tape",
+      "craft_materials": {
+        "Mod Components": 2,
+        "Duct Tape": 5
+      },
+      "crafted_at": "Gunsmith III",
+      "craft_cost_source": "Blueprints page HTML table"
+    },
+    {
+      "id": "lightweight_stock",
+      "name": "Lightweight Stock",
+      "tier": 3,
+      "slot": "stock",
+      "effects": [
+        "200% Increased ADS Speed",
+        "30% Reduced Equip Time",
+        "30% Reduced Unequip Time",
+        "50% Increased Vertical Recoil",
+        "50% Increased Recoil Recovery Time"
+      ],
+      "craft_cost": "2x Mod Components 5x Duct Tape",
+      "trader_price": null,
+      "sell_price": 5000,
+      "recycles": "1x Mod Components, 1x Duct Tape",
+      "craft_cost_previous": "2x Mod Components, 5x Duct Tape",
+      "craft_materials": {
+        "Mod Components": 2,
+        "Duct Tape": 5
+      },
+      "crafted_at": "Gunsmith III",
+      "craft_cost_source": "Blueprints page HTML table"
+    },
+    {
+      "id": "padded_stock",
+      "name": "Padded Stock",
+      "tier": 3,
+      "slot": "stock",
+      "effects": [
+        "15% Reduced Vertical Recoil",
+        "15% Reduced Horizontal Recoil",
+        "20% Reduced Per-Shot Dispersion",
+        "20% Increased Equip Time",
+        "20% Increased Unequip Time",
+        "30% Reduced ADS Speed"
+      ],
+      "craft_cost": "2x Mod Components 5x Duct Tape",
+      "trader_price": 15000,
+      "sell_price": 5000,
+      "recycles": "1x Mod Components, 1x Duct Tape",
+      "craft_materials": {
+        "Mod Components": 2,
+        "Duct Tape": 5
+      },
+      "crafted_at": "Gunsmith III",
+      "craft_cost_source": "Blueprints page HTML table"
+    },
+    {
+      "id": "muzzle_brake_3",
+      "name": "Muzzle Brake III",
+      "tier": 3,
+      "slot": "muzzle",
+      "effects": [
+        "25% Reduced Vertical Recoil",
+        "25% Reduced Horizontal Recoil",
+        "20% Increased Durability Burn Rate"
+      ],
+      "craft_cost": "2x Mod Components 8x Wires",
+      "trader_price": null,
+      "sell_price": 5000,
+      "recycles": "1x Mod Components, 2x Wires",
+      "craft_cost_previous": "2x Mod Components, 8x Wires",
+      "craft_materials": {
+        "Mod Components": 2,
+        "Wires": 8
+      },
+      "crafted_at": "Gunsmith III",
+      "craft_cost_source": "Blueprints page HTML table"
+    },
+    {
+      "id": "compensator_3",
+      "name": "Compensator III",
+      "tier": 3,
+      "slot": "muzzle",
+      "effects": [
+        "50% Reduced Per-Shot Dispersion",
+        "20% Increased Durability Burn Rate"
+      ],
+      "craft_cost": "2x Mod Components 8x Wires",
+      "trader_price": null,
+      "sell_price": 5000,
+      "recycles": null,
+      "note": "HOLE: All pricing/craft info missing.",
+      "craft_materials": {
+        "Mod Components": 2,
+        "Wires": 8
+      },
+      "crafted_at": "Gunsmith III",
+      "craft_cost_source": "Blueprints page HTML table"
+    },
+    {
+      "id": "silencer_2",
+      "name": "Silencer II",
+      "tier": 3,
+      "slot": "muzzle",
+      "effects": [
+        "40% Reduced Noise"
+      ],
+      "craft_cost": "2x Mod Components 8x Wires",
+      "trader_price": null,
+      "sell_price": 5000,
+      "recycles": "1x Mod Components, 2x Wires",
+      "craft_cost_previous": "2x Mod Components, 8x Wires",
+      "craft_materials": {
+        "Mod Components": 2,
+        "Wires": 8
+      },
+      "crafted_at": "Gunsmith III",
+      "craft_cost_source": "Blueprints page HTML table"
+    },
+    {
+      "id": "silencer_3",
+      "name": "Silencer III",
+      "tier": 3,
+      "slot": "muzzle",
+      "effects": [
+        "60% Reduced Noise",
+        "20% Increased Durability Burn Rate"
+      ],
+      "craft_cost": null,
+      "trader_price": null,
+      "sell_price": 7000,
+      "recycles": "1x Mod Components, 3x Wires",
+      "note": "HOLE: Craft cost and trader price not listed."
+    },
+    {
+      "id": "extended_barrel",
+      "name": "Extended Barrel",
+      "tier": 3,
+      "slot": "barrel",
+      "effects": [
+        "25% Increased Bullet Velocity",
+        "15% Increased Vertical Recoil"
+      ],
+      "craft_cost": "2x Mod Components 8x Wires",
+      "trader_price": null,
+      "sell_price": 5000,
+      "recycles": "1x Mod Components, 1x Wires",
+      "craft_cost_previous": "2x Mod Components, 8x Wires",
+      "craft_materials": {
+        "Mod Components": 2,
+        "Wires": 8
+      },
+      "crafted_at": "Gunsmith III",
+      "craft_cost_source": "Blueprints page HTML table"
+    },
+    {
+      "id": "shotgun_choke_3",
+      "name": "Shotgun Choke III",
+      "tier": 3,
+      "slot": "muzzle",
+      "effects": [
+        "30% Reduced Base Dispersion",
+        "20% Increased Durability Burn Time"
+      ],
+      "craft_cost": "2x Mod Components 8x Wires",
+      "trader_price": null,
+      "sell_price": 5000,
+      "recycles": "1x Mod Components, 2x Wires",
+      "craft_cost_previous": "2x Mod Components, 8x Wires",
+      "craft_materials": {
+        "Mod Components": 2,
+        "Wires": 8
+      },
+      "crafted_at": "Gunsmith III",
+      "craft_cost_source": "Blueprints page HTML table"
+    },
+    {
+      "id": "shotgun_silencer",
+      "name": "Shotgun Silencer",
+      "tier": 3,
+      "slot": "muzzle",
+      "effects": [
+        "50% Reduced Noise"
+      ],
+      "craft_cost": "2x Mod Components 8x Wires",
+      "trader_price": null,
+      "sell_price": 5000,
+      "recycles": "1x Mod Components, 1x Wires",
+      "craft_cost_previous": "2x Mod Components, 8x Wires",
+      "craft_materials": {
+        "Mod Components": 2,
+        "Wires": 8
+      },
+      "crafted_at": "Gunsmith III",
+      "craft_cost_source": "Blueprints page HTML table"
+    },
+    {
+      "id": "ext_light_mag_3",
+      "name": "Extended Light Mag III",
+      "tier": 3,
+      "slot": "magazine",
+      "effects": [
+        "+15 Magazine Size"
+      ],
+      "craft_cost": "2x Mod Components 5x Steel Spring",
+      "trader_price": null,
+      "sell_price": 5000,
+      "recycles": "1x Mod Components, 2x Steel Spring",
+      "note": "HOLE: Craft cost not listed.",
+      "craft_materials": {
+        "Mod Components": 2,
+        "Steel Spring": 5
+      },
+      "crafted_at": "Gunsmith III",
+      "craft_cost_source": "Blueprints page HTML table"
+    },
+    {
+      "id": "ext_medium_mag_3",
+      "name": "Extended Medium Mag III",
+      "tier": 3,
+      "slot": "magazine",
+      "effects": [
+        "+12 Magazine Size"
+      ],
+      "craft_cost": "2x Mod Components 5x Steel Spring",
+      "trader_price": null,
+      "sell_price": 5000,
+      "recycles": "1x Mod Components, 2x Steel Spring",
+      "craft_cost_previous": "2x Mod Components, 5x Steel Spring",
+      "craft_materials": {
+        "Mod Components": 2,
+        "Steel Spring": 5
+      },
+      "crafted_at": "Gunsmith III",
+      "craft_cost_source": "Blueprints page HTML table"
+    },
+    {
+      "id": "ext_shotgun_mag_3",
+      "name": "Extended Shotgun Mag III",
+      "tier": 3,
+      "slot": "magazine",
+      "effects": [
+        "+6 Magazine Size"
+      ],
+      "craft_cost": "2x Mod Components 5x Steel Spring",
+      "trader_price": null,
+      "sell_price": 5000,
+      "recycles": null,
+      "note": "HOLE: Craft cost and sell price not listed.",
+      "craft_materials": {
+        "Mod Components": 2,
+        "Steel Spring": 5
+      },
+      "crafted_at": "Gunsmith III",
+      "craft_cost_source": "Blueprints page HTML table"
+    },
+    {
+      "id": "kinetic_converter",
+      "name": "Kinetic Converter",
+      "tier": 3,
+      "slot": "internal",
+      "effects": [
+        "15% Increased Fire Rate",
+        "20% Increased Vertical Recoil",
+        "20% Increased Horizontal Recoil"
+      ],
+      "craft_cost": null,
+      "trader_price": null,
+      "sell_price": 7000,
+      "recycles": null,
+      "note": "HOLE: Craft cost not listed."
+    },
+    {
+      "id": "anvil_splitter",
+      "name": "Anvil Splitter",
+      "tier": 3,
+      "slot": "internal",
+      "effects": [
+        "+3 Projectiles Per Shot",
+        "70% Reduced Projectile Damage"
+      ],
+      "craft_cost": null,
+      "trader_price": null,
+      "sell_price": 7000,
+      "recycles": "1x Mod Components, 1x Processor",
+      "note": "HOLE: Craft cost not listed."
+    },
+    {
+      "id": "horizontal_grip",
+      "name": "Horizontal Grip",
+      "tier": 3,
+      "slot": "grip",
+      "effects": [
+        "30% Reduced Horizontal Recoil",
+        "30% Reduced Vertical Recoil",
+        "30% Reduced ADS Speed"
+      ],
+      "craft_cost": "2x Mod Components 5x Duct Tape",
+      "trader_price": null,
+      "sell_price": 5000,
+      "recycles": null,
+      "note": "HOLE: Craft cost not listed.",
+      "craft_materials": {
+        "Mod Components": 2,
+        "Duct Tape": 5
+      },
+      "crafted_at": "Gunsmith III",
+      "craft_cost_source": "Blueprints page HTML table",
+      "sell_price_previous": 7000
+    }
+  ],
+  "ammunition": [
+    {
+      "id": "light_ammo",
+      "name": "Light Ammo",
+      "compatible_guns": [
+        "bobcat",
+        "burletta",
+        "hairpin",
+        "kettle",
+        "stitcher"
+      ],
+      "trader": "Tian Wen",
+      "buy_price": 900,
+      "buy_quantity": 25,
+      "craft_bench": "Basic Bench",
+      "craft_cost": "Metal Parts ×3, Chemicals ×2",
+      "craft_materials": {
+        "Metal Parts": 3,
+        "Chemicals": 2
+      },
+      "crafted_at": "Workbench",
+      "rarity": "Common",
+      "craft_cost_source": "Copy of ARC RAIDERS ITEM MASTERSHEET.xlsx / Crafting sheet"
+    },
+    {
+      "id": "medium_ammo",
+      "name": "Medium Ammo",
+      "compatible_guns": [
+        "arpeggio",
+        "osprey",
+        "rattler",
+        "renegade",
+        "tempest",
+        "torrente",
+        "venator"
+      ],
+      "trader": "Tian Wen",
+      "buy_price": 900,
+      "buy_quantity": 20,
+      "craft_bench": "Basic Bench",
+      "craft_cost": "Metal Parts ×3, Chemicals ×2",
+      "craft_materials": {
+        "Metal Parts": 3,
+        "Chemicals": 2
+      },
+      "crafted_at": "Workbench",
+      "rarity": "Common",
+      "craft_cost_source": "Copy of ARC RAIDERS ITEM MASTERSHEET.xlsx / Crafting sheet"
+    },
+    {
+      "id": "heavy_ammo",
+      "name": "Heavy Ammo",
+      "compatible_guns": [
+        "anvil",
+        "bettina",
+        "ferro"
+      ],
+      "trader": "Tian Wen",
+      "buy_price": 900,
+      "buy_quantity": 10,
+      "craft_bench": "Basic Bench",
+      "craft_cost": "Metal Parts ×3, Chemicals ×2",
+      "craft_materials": {
+        "Metal Parts": 3,
+        "Chemicals": 2
+      },
+      "crafted_at": "Workbench",
+      "rarity": "Common",
+      "craft_cost_source": "Copy of ARC RAIDERS ITEM MASTERSHEET.xlsx / Crafting sheet"
+    },
+    {
+      "id": "shotgun_ammo",
+      "name": "Shotgun Ammo",
+      "compatible_guns": [
+        "il_toro",
+        "vulcano"
+      ],
+      "trader": "Tian Wen",
+      "buy_price": 900,
+      "buy_quantity": 5,
+      "craft_bench": "Basic Bench",
+      "craft_cost": "Metal Parts ×3, Chemicals ×2",
+      "craft_materials": {
+        "Metal Parts": 3,
+        "Chemicals": 2
+      },
+      "crafted_at": "Workbench",
+      "rarity": "Common",
+      "craft_cost_source": "Copy of ARC RAIDERS ITEM MASTERSHEET.xlsx / Crafting sheet"
+    },
+    {
+      "id": "energy_clip",
+      "name": "Energy Clip",
+      "compatible_guns": [
+        "equalizer",
+        "jupiter",
+        "aphelion"
+      ],
+      "trader": null,
+      "buy_price": null,
+      "buy_quantity": null,
+      "craft_bench": null,
+      "note": "HOLE: Buy price and crafting recipe not listed in Ammunition wiki page.",
+      "craft_cost": "Advanced ARC Powercell ×1, Battery ×2",
+      "craft_materials": {
+        "Advanced ARC Powercell": 1,
+        "Battery": 2
+      },
+      "crafted_at": "Gunsmith / Utility",
+      "rarity": "Uncommon",
+      "craft_cost_source": "Copy of ARC RAIDERS ITEM MASTERSHEET.xlsx / Crafting sheet"
+    },
+    {
+      "id": "launcher_ammo",
+      "name": "Launcher Ammo",
+      "compatible_guns": [
+        "hullcracker"
+      ],
+      "trader": "Tian Wen",
+      "buy_price": 4500,
+      "buy_quantity": 6,
+      "craft_recipe": "6x Ammo, 4x Metal Parts, 1x Refined Explosives",
+      "craft_materials": {
+        "Ammo": 6,
+        "Metal Parts": 4,
+        "Refined Explosives": 1
+      },
+      "craft_cost": "6x Ammo, 4x Metal Parts, 1x Refined Explosives",
+      "craft_cost_source": "existing JSON craft_cost/craft_recipe string"
+    }
+  ],
+  "kit_template": {
+    "_comment": "Reference IDs from guns[], shields[], and augments[] arrays above",
+    "primary": {
+      "type": "gun",
+      "gun_id": null,
+      "attachments": []
+    },
+    "secondary": {
+      "type": "gun",
+      "gun_id": null,
+      "attachments": []
+    },
+    "shield": {
+      "type": "shield",
+      "shield_id": null
+    },
+    "augment": {
+      "type": "augment",
+      "augment_id": null
+    }
+  },
+  "medical": [
+    {
+      "id": "adrenaline_shot",
+      "name": "Adrenaline Shot",
+      "type": "Medical",
+      "duration": "10s",
+      "use_time": "1s",
+      "stamina_regeneration": "5/s",
+      "recipe_locked": "No",
+      "sell_price": 300,
+      "buy_price": "$900 (Lance)",
+      "buy_price_value": 900,
+      "craft_cost_source": "Medical _ Arc Raiders Wiki _ Fandom.html table 0",
+      "description": "A serum that fully restores stamina and temporarily increases stamina regeneration.",
+      "can_be_crafted_out_of_raid": "Yes",
+      "craft_cost": "4x Plastic Parts 6x Chemicals",
+      "craft_materials": {
+        "Plastic Parts": 4,
+        "Chemicals": 6
+      },
+      "additional_sources": [
+        "Medical _ Arc Raiders Wiki _ Fandom.html table 2"
+      ]
+    },
+    {
+      "id": "agave",
+      "name": "Agave",
+      "type": "Medical",
+      "craft_cost_source": "Medical _ Arc Raiders Wiki _ Fandom.html table 1"
+    },
+    {
+      "id": "agave_juice",
+      "name": "Agave Juice",
+      "type": "Medical",
+      "description": "A concoction that temporarily increases stamina regeneration, at a small initial cost to health.",
+      "healing": "-5",
+      "duration": "10s",
+      "use_time": "1s",
+      "stamina_regeneration": "5/s",
+      "can_be_crafted_out_of_raid": "No",
+      "sell_price": 1800,
+      "craft_cost": "1x Agave 1x Empty Wine Bottle",
+      "craft_materials": {
+        "Agave": 1,
+        "Empty Wine Bottle": 1
+      },
+      "craft_cost_source": "Medical _ Arc Raiders Wiki _ Fandom.html table 2"
+    },
+    {
+      "id": "apricot",
+      "name": "Apricot",
+      "type": "Medical",
+      "use_time": "1s",
+      "stamina_regeneration": "20.0",
+      "sell_price": 640,
+      "craft_cost_source": "Medical _ Arc Raiders Wiki _ Fandom.html table 1"
+    },
+    {
+      "id": "arc_powercell",
+      "name": "ARC Powercell",
+      "type": "Medical",
+      "healing": "20 (shields)",
+      "use_time": "3s",
+      "sell_price": 640,
+      "craft_cost_source": "Medical _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "bandage",
+      "name": "Bandage",
+      "type": "Medical",
+      "healing": "2/s",
+      "duration": "10s",
+      "use_time": "1.5s",
+      "recipe_locked": "No",
+      "sell_price": 250,
+      "buy_price": "$750 (Lance)",
+      "buy_price_value": 750,
+      "craft_cost_source": "Medical _ Arc Raiders Wiki _ Fandom.html table 0",
+      "description": "A medical item that gradually restores health over time.",
+      "can_be_crafted_out_of_raid": "Yes",
+      "craft_cost": "8x Fabric",
+      "craft_materials": {
+        "Fabric": 8
+      },
+      "additional_sources": [
+        "Medical _ Arc Raiders Wiki _ Fandom.html table 2"
+      ]
+    },
+    {
+      "id": "bloated_tuna_can",
+      "name": "Bloated Tuna Can",
+      "type": "Medical",
+      "use_time": "1s",
+      "stamina_regeneration": "25.0",
+      "sell_price": 1000,
+      "craft_cost_source": "Medical _ Arc Raiders Wiki _ Fandom.html table 1"
+    },
+    {
+      "id": "defibrillator",
+      "name": "Defibrillator",
+      "type": "Medical",
+      "healing": "50",
+      "use_time": "1.5s",
+      "recipe_locked": "Yes",
+      "sell_price": 1000,
+      "buy_price": "$3000 (Lance)",
+      "buy_price_value": 3000,
+      "craft_cost_source": "Medical _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "expired_pasta",
+      "name": "Expired Pasta",
+      "type": "Medical",
+      "healing": "15",
+      "use_time": "1s",
+      "sell_price": 1000,
+      "craft_cost_source": "Medical _ Arc Raiders Wiki _ Fandom.html table 1"
+    },
+    {
+      "id": "fabric",
+      "name": "Fabric",
+      "type": "Medical",
+      "healing": "0.4/s",
+      "duration": "25s",
+      "use_time": "1s",
+      "sell_price": 50,
+      "craft_cost_source": "Medical _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "fruit_mix",
+      "name": "Fruit Mix",
+      "type": "Medical",
+      "description": "A food item that moderately increases both health and stamina.",
+      "healing": "25",
+      "use_time": "2s",
+      "stamina_regeneration": "50",
+      "can_be_crafted_out_of_raid": "No",
+      "sell_price": 1800,
+      "craft_cost": "1x Lemon 1x Apricot 1x Prickly Pear",
+      "craft_materials": {
+        "Lemon": 1,
+        "Apricot": 1,
+        "Prickly Pear": 1
+      },
+      "craft_cost_source": "Medical _ Arc Raiders Wiki _ Fandom.html table 2"
+    },
+    {
+      "id": "herbal_bandage",
+      "name": "Herbal Bandage",
+      "type": "Medical",
+      "healing": "3.5/s",
+      "duration": "10s",
+      "use_time": "1.5s",
+      "recipe_locked": "No",
+      "sell_price": 640,
+      "buy_price": "$2700 (Lance)",
+      "buy_price_value": 2700,
+      "craft_cost_source": "Medical _ Arc Raiders Wiki _ Fandom.html table 0",
+      "description": "An improvised medical item that gradually restores health over time.",
+      "can_be_crafted_out_of_raid": "Yes",
+      "craft_cost": "4x Fabric 1x Root or 1x Moss or 1x Agave or 1x Torch Ginger",
+      "craft_materials": {
+        "Fabric": 4,
+        "Root": 1,
+        "Moss": 1,
+        "Agave": 1,
+        "Torch Ginger": 1
+      },
+      "craft_material_options": [
+        {
+          "item": "Fabric",
+          "quantity": 4
+        },
+        {
+          "item": "Root",
+          "quantity": 1
+        },
+        {
+          "item": "Moss",
+          "quantity": 1
+        },
+        {
+          "item": "Agave",
+          "quantity": 1
+        },
+        {
+          "item": "Torch Ginger",
+          "quantity": 1
+        }
+      ],
+      "craft_material_options_note": "Recipe contains alternatives. craft_materials uses the parsed listed materials for app compatibility; craft_material_options preserves the alternative choices from the source.",
+      "additional_sources": [
+        "Medical _ Arc Raiders Wiki _ Fandom.html table 2"
+      ]
+    },
+    {
+      "id": "lemon",
+      "name": "Lemon",
+      "type": "Medical",
+      "use_time": "1s",
+      "stamina_regeneration": "20.0",
+      "sell_price": 640,
+      "craft_cost_source": "Medical _ Arc Raiders Wiki _ Fandom.html table 1"
+    },
+    {
+      "id": "moss",
+      "name": "Moss",
+      "type": "Medical",
+      "sell_price": 500,
+      "craft_cost_source": "Medical _ Arc Raiders Wiki _ Fandom.html table 1"
+    },
+    {
+      "id": "mushroom",
+      "name": "Mushroom",
+      "type": "Medical",
+      "healing": "15",
+      "use_time": "1s",
+      "sell_price": 1000,
+      "craft_cost_source": "Medical _ Arc Raiders Wiki _ Fandom.html table 1"
+    },
+    {
+      "id": "olives",
+      "name": "Olives",
+      "type": "Medical",
+      "use_time": "1s",
+      "stamina_regeneration": "20.0",
+      "sell_price": 640,
+      "craft_cost_source": "Medical _ Arc Raiders Wiki _ Fandom.html table 1"
+    },
+    {
+      "id": "prickly_pear",
+      "name": "Prickly Pear",
+      "type": "Medical",
+      "craft_cost_source": "Medical _ Arc Raiders Wiki _ Fandom.html table 1"
+    },
+    {
+      "id": "resin",
+      "name": "Resin",
+      "type": "Medical",
+      "healing": "1/s",
+      "duration": "10s",
+      "use_time": "1s",
+      "craft_cost_source": "Medical _ Arc Raiders Wiki _ Fandom.html table 1"
+    },
+    {
+      "id": "root",
+      "name": "Root",
+      "type": "Medical",
+      "craft_cost_source": "Medical _ Arc Raiders Wiki _ Fandom.html table 1"
+    },
+    {
+      "id": "shield_recharger",
+      "name": "Shield Recharger",
+      "type": "Medical",
+      "healing": "4/s",
+      "duration": "10s",
+      "use_time": "2s",
+      "recipe_locked": "No",
+      "sell_price": 520,
+      "buy_price": "$1560 (Lance)",
+      "buy_price_value": 1560,
+      "craft_cost_source": "Medical _ Arc Raiders Wiki _ Fandom.html table 0",
+      "description": "A handheld repair kit that recharges a shield on use.",
+      "can_be_crafted_out_of_raid": "Yes",
+      "craft_cost": "2x Battery 10x Metal Parts",
+      "craft_materials": {
+        "Battery": 2,
+        "Metal Parts": 10
+      },
+      "additional_sources": [
+        "Medical _ Arc Raiders Wiki _ Fandom.html table 2"
+      ]
+    },
+    {
+      "id": "sterilized_bandage",
+      "name": "Sterilized Bandage",
+      "type": "Medical",
+      "healing": "5/s",
+      "duration": "10s",
+      "use_time": "1.5s",
+      "recipe_locked": "Yes",
+      "sell_price": 2000,
+      "buy_price": "$6000 (Lance)",
+      "buy_price_value": 6000,
+      "craft_cost_source": "Medical _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "surge_shield_recharger",
+      "name": "Surge Shield Recharger",
+      "type": "Medical",
+      "healing": "50 (shields)",
+      "use_time": "5s",
+      "sell_price": 1200,
+      "buy_price": "$3600 (Lance)",
+      "buy_price_value": 3600,
+      "craft_cost_source": "Medical _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "vita_shot",
+      "name": "Vita Shot",
+      "type": "Medical",
+      "healing": "50",
+      "use_time": "4s",
+      "recipe_locked": "Yes",
+      "sell_price": 1500,
+      "craft_cost_source": "Medical _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "vita_spray",
+      "name": "Vita Spray",
+      "type": "Medical",
+      "healing": "10/s",
+      "duration": "150 (Heal Capacity)",
+      "recipe_locked": "Yes",
+      "sell_price": 2110,
+      "craft_cost_source": "Medical _ Arc Raiders Wiki _ Fandom.html table 0"
+    }
+  ],
+  "grenades": [
+    {
+      "id": "blaze_grenade",
+      "name": "Blaze Grenade",
+      "type": "Grenade",
+      "description": "A grenade that detonates on impact, covering an area in fire that deals damage over time",
+      "damage": "5/s for 10s",
+      "radius_range_duration": "10m",
+      "recipe_locked": "No",
+      "sell_price": 1600,
+      "craft_cost": "Explosives Station II 2x Oil 1x Crude Explosives",
+      "craft_materials": {
+        "Oil": 2,
+        "Crude Explosives": 1
+      },
+      "crafted_at": "Explosives Station II",
+      "craft_cost_source": "Grenades _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "blaze_grenade_trap",
+      "name": "Blaze Grenade Trap",
+      "type": "Grenade",
+      "description": "A laser trip wire that detonates a Blaze Grenade.",
+      "damage": "5/s",
+      "radius_range_duration": "10s",
+      "sell_price": 1000,
+      "craft_cost_source": "Grenades _ Arc Raiders Wiki _ Fandom.html table 1"
+    },
+    {
+      "id": "deadline_mine",
+      "name": "Deadline Mine",
+      "type": "Grenade",
+      "description": "A mine that deals damage to anything within it's radius once the timer runs out.",
+      "damage": "1000",
+      "radius_range_duration": "10m / 6s",
+      "sell_price": 5000,
+      "buy_price": "$15000 (Apollo)",
+      "buy_price_value": 15000,
+      "craft_cost_source": "Grenades _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "explosive_mine",
+      "name": "Explosive Mine",
+      "type": "Grenade",
+      "description": "A proximity-triggered mine that pops up and explodes, dealing damage to anything within its radius",
+      "damage": "40",
+      "radius_range_duration": "7.5m",
+      "craft_cost": "Explosives Station 1x Explosive Compound 1x Sensors",
+      "craft_materials": {
+        "Explosive Compound": 1,
+        "Sensors": 1
+      },
+      "crafted_at": "Explosives Station",
+      "craft_cost_source": "Grenades _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "fireball_burner",
+      "name": "Fireball Burner",
+      "type": "Grenade",
+      "description": "Can be thrown to create small fires",
+      "damage": "5/s for 10s",
+      "radius_range_duration": "2m",
+      "craft_cost_source": "Grenades _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "gas_grenade",
+      "name": "Gas Grenade",
+      "type": "Grenade",
+      "description": "A grenade that creates a lingering toxic cloud on impact, draining the stamina of any Raiders within its area of effect",
+      "damage": "25/s stamina drain for 20s",
+      "radius_range_duration": "7.5m",
+      "recipe_locked": "No",
+      "buy_price": "$810 (Apollo)",
+      "buy_price_value": 810,
+      "craft_cost": "Explosives Station I 4x Chemicals 2x Rubber Parts",
+      "craft_materials": {
+        "Chemicals": 4,
+        "Rubber Parts": 2
+      },
+      "crafted_at": "Explosives Station I",
+      "craft_cost_source": "Grenades _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "gas_grenade_trap",
+      "name": "Gas Grenade Trap",
+      "type": "Grenade",
+      "craft_cost_source": "Grenades _ Arc Raiders Wiki _ Fandom.html table 1"
+    },
+    {
+      "id": "gas_mine",
+      "name": "Gas Mine",
+      "type": "Grenade",
+      "description": "A proximity-trigger mine that pops up and deploys a gas cloud that rapildy drains stamina.",
+      "damage": "25/s Stamina Drain",
+      "radius_range_duration": "20s / 7.5m",
+      "buy_price": "$810 (Apollo)",
+      "buy_price_value": 810,
+      "craft_cost_source": "Grenades _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "heavy_fuze_grenade",
+      "name": "Heavy Fuze Grenade",
+      "type": "Grenade",
+      "description": "A grenade that detonates after a delay, dealing explosive damage in its radius",
+      "damage": "3 second fuse 80",
+      "radius_range_duration": "7.5m",
+      "recipe_locked": "Yes",
+      "sell_price": 1600,
+      "buy_price": "$1920 (Apollo)",
+      "buy_price_value": 1920,
+      "craft_cost": "Explosives Station II 1x Explosive Compound 2x Canister",
+      "craft_materials": {
+        "Explosive Compound": 1,
+        "Canister": 2
+      },
+      "crafted_at": "Explosives Station II",
+      "craft_cost_source": "Grenades _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "hornet_driver",
+      "name": "Hornet Driver",
+      "type": "Grenade",
+      "description": "Can be recycled into ARC Alloy",
+      "stun": "0.5s for Raider 10s for ARC",
+      "radius_range_duration": "6m",
+      "craft_cost_source": "Grenades _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "jolt_mine",
+      "name": "Jolt Mine",
+      "type": "Grenade",
+      "description": "A proximity triggered mine that pops up and stuns anything within its radius",
+      "stun": "4s for Raider 10s for ARC",
+      "radius_range_duration": "5m",
+      "recipe_locked": "Yes",
+      "sell_price": 850,
+      "buy_price": "$1920 (Apollo)",
+      "buy_price_value": 1920,
+      "craft_cost": "Explosives Station ? 1x Electrical Component 1x Battery",
+      "craft_materials": {
+        "Electrical Component": 1,
+        "Battery": 1
+      },
+      "crafted_at": "Explosives Station ?",
+      "craft_cost_source": "Grenades _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "lil_smoke_grenade",
+      "name": "Li'l Smoke Grenade",
+      "type": "Grenade",
+      "description": "A grenade that pops a thick but small smoke cloud on impact, blocking visibility from ARC and other Raiders.",
+      "radius_range_duration": "6s / 2.5m",
+      "sell_price": 300,
+      "craft_cost": "Utility Station I 5x Chemicals 1x Plastic Parts",
+      "craft_materials": {
+        "Chemicals": 5,
+        "Plastic Parts": 1
+      },
+      "crafted_at": "Utility Station I",
+      "craft_cost_source": "Grenades _ Arc Raiders Wiki _ Fandom.html table 0",
+      "additional_sources": [
+        "Grenades _ Arc Raiders Wiki _ Fandom.html table 1"
+      ]
+    },
+    {
+      "id": "light_impact_grenade",
+      "name": "Light Impact Grenade",
+      "type": "Grenade",
+      "description": "A grenade that detonates on impact, dealing explosive damage in a small radius",
+      "damage": "30",
+      "radius_range_duration": "2.5m",
+      "recipe_locked": "No",
+      "sell_price": 210,
+      "buy_price": "$810 (Apollo)",
+      "buy_price_value": 810,
+      "craft_cost": "Basic Bench Explosives Station I 2x Plastic Parts 3x Chemicals",
+      "craft_materials": {
+        "Plastic Parts": 2,
+        "Chemicals": 3
+      },
+      "crafted_at": "Basic Bench Explosives Station I",
+      "craft_cost_source": "Grenades _ Arc Raiders Wiki _ Fandom.html table 0",
+      "can_be_crafted_out_of_raid": "Yes",
+      "additional_sources": [
+        "Grenades _ Arc Raiders Wiki _ Fandom.html table 1"
+      ]
+    },
+    {
+      "id": "lure_grenade",
+      "name": "Lure Grenade",
+      "type": "Grenade",
+      "description": "A noisy device that sticks to surfaces distracting nearby ARC machines and drawing their fire",
+      "radius_range_duration": "50m 15s",
+      "recipe_locked": "Yes",
+      "sell_price": 1000,
+      "craft_cost": "Utility Station ? 1x Speaker Component 2x Plastic Parts",
+      "craft_materials": {
+        "Speaker Component": 1,
+        "Plastic Parts": 2
+      },
+      "crafted_at": "Utility Station ?",
+      "craft_cost_source": "Grenades _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "lure_grenade_trap",
+      "name": "Lure Grenade Trap",
+      "type": "Grenade",
+      "description": "A laser trip wire that detonates a Lure Grenade",
+      "radius_range_duration": "50m 15s",
+      "craft_cost": "Workbench I 1x Wires 1x Lure Grenade",
+      "craft_materials": {
+        "Wires": 1,
+        "Lure Grenade": 1
+      },
+      "crafted_at": "Workbench I",
+      "craft_cost_source": "Grenades _ Arc Raiders Wiki _ Fandom.html table 0",
+      "additional_sources": [
+        "Grenades _ Arc Raiders Wiki _ Fandom.html table 1"
+      ]
+    },
+    {
+      "id": "pulse_mine",
+      "name": "Pulse Mine",
+      "type": "Grenade",
+      "description": "A proximity-triggered mine that pops up and knocks back anything within its radius.",
+      "stun": "7.5m",
+      "buy_price": "$1410 (Apollo)",
+      "buy_price_value": 1410,
+      "craft_cost_source": "Grenades _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "seeker_grenade",
+      "name": "Seeker Grenade",
+      "type": "Grenade",
+      "description": "A homing grenade that targets a single nearby ARC dealing explosive damage on impact.",
+      "damage": "50",
+      "radius_range_duration": "20m",
+      "craft_cost_source": "Grenades _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "showstopper",
+      "name": "Showstopper",
+      "type": "Grenade",
+      "description": "A grenade that detonates after a delay, stunning enemies within it's radius",
+      "stun": "2s for Raider 10s for ARC",
+      "radius_range_duration": "6m",
+      "recipe_locked": "Mastery Only",
+      "sell_price": 2200,
+      "craft_cost": "?",
+      "craft_cost_source": "Grenades _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "shrapnel_grenade",
+      "name": "Shrapnel Grenade",
+      "type": "Grenade",
+      "description": "A makeshift fuze grenade that bursts into razor-sharp fragments upon detonation.",
+      "damage": "60",
+      "radius_range_duration": "6m",
+      "sell_price": 2400,
+      "craft_cost": "Explosives Station ? 1x Crude Explosives 2x Steel Spring",
+      "craft_materials": {
+        "Crude Explosives": 1,
+        "Steel Spring": 2
+      },
+      "crafted_at": "Explosives Station ?",
+      "craft_cost_source": "Grenades _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "smoke_grenade",
+      "name": "Smoke Grenade",
+      "type": "Grenade",
+      "description": "A grenade that creates a lingering smoke cloud on impact, blocking visibility from other Raiders",
+      "radius_range_duration": "7.5m 20s",
+      "recipe_locked": "No",
+      "sell_price": 640,
+      "buy_price": "$1920 (Apollo)",
+      "buy_price_value": 1920,
+      "craft_cost": "Utility Station I 14x Chemicals 1x Canister",
+      "craft_materials": {
+        "Chemicals": 14,
+        "Canister": 1
+      },
+      "crafted_at": "Utility Station I",
+      "craft_cost_source": "Grenades _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "smoke_grenade_trap",
+      "name": "Smoke Grenade Trap",
+      "type": "Grenade",
+      "description": "A laser trip wire that detonates a smoke grenade",
+      "radius_range_duration": "7.5m 20s",
+      "sell_price": 640,
+      "craft_cost_source": "Grenades _ Arc Raiders Wiki _ Fandom.html table 0",
+      "additional_sources": [
+        "Grenades _ Arc Raiders Wiki _ Fandom.html table 1"
+      ]
+    },
+    {
+      "id": "snap_blast_grenade",
+      "name": "Snap Blast Grenade",
+      "type": "Grenade",
+      "description": "A grenade that sticks to surfaces, dealing explosive damage after a short delay",
+      "damage": "70",
+      "radius_range_duration": "7.5m",
+      "recipe_locked": "?",
+      "sell_price": 800,
+      "buy_price": "$1920 (Apollo)",
+      "buy_price_value": 1920,
+      "craft_cost": "Explosives Station ? 2x Crude Explosives 1x Magnet",
+      "craft_materials": {
+        "Crude Explosives": 2,
+        "Magnet": 1
+      },
+      "crafted_at": "Explosives Station ?",
+      "craft_cost_source": "Grenades _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "snitch_scanner",
+      "name": "Snitch Scanner",
+      "type": "Grenade",
+      "description": "Can be thrown to call in ARC",
+      "sell_price": 2000,
+      "craft_cost_source": "Grenades _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "synthesized_fuel",
+      "name": "Synthesized Fuel",
+      "type": "Grenade",
+      "description": "Used to craft utility items and explosives. Can be recycled into chemicals Must be shot to explode",
+      "damage": "80",
+      "radius_range_duration": "7.5m",
+      "sell_price": 700,
+      "craft_cost_source": "Grenades _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "tagging_grenade",
+      "name": "Tagging Grenade",
+      "type": "Grenade",
+      "description": "A grenade that detonates after a delay, tagging Raiders and ARC enemies in an area, allowing you to briefly track their location",
+      "radius_range_duration": "6m 30s",
+      "recipe_locked": "?",
+      "craft_cost": "?",
+      "craft_cost_source": "Grenades _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "trailblazer_grenade",
+      "name": "Trailblazer Grenade",
+      "type": "Grenade",
+      "description": "A grenade that emits a trail of flammable gas long its path, causing an explosive chain reaction when it ignites.",
+      "damage": "20",
+      "radius_range_duration": "2m",
+      "craft_cost_source": "Grenades _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "trigger_nade",
+      "name": "Trigger 'Nade",
+      "type": "Grenade",
+      "description": "A remote-detonated grenade that can stick to surfaces and ARC, dealing explosive damage when triggered.",
+      "damage": "90",
+      "radius_range_duration": "7.5m",
+      "recipe_locked": "Yes",
+      "craft_cost": "?",
+      "craft_cost_source": "Grenades _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "wasp_driver",
+      "name": "Wasp Driver",
+      "type": "Grenade",
+      "description": "Can be recycled into ARC Alloys Must be shot to explode",
+      "damage": "80",
+      "radius_range_duration": "5m",
+      "craft_cost_source": "Grenades _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "wolfpack",
+      "name": "Wolfpack",
+      "type": "Grenade",
+      "description": "A grenade that scatter into multiple homing missiles, each one targeting ARC and dealing explosive damage on impact",
+      "damage": "166x12",
+      "radius_range_duration": "100m",
+      "recipe_locked": "Yes",
+      "sell_price": 5000,
+      "craft_cost": "Explosives Station III 3 Explosive Compound 2 ARC Motion Cores",
+      "craft_cost_source": "Grenades _ Arc Raiders Wiki _ Fandom.html table 0"
+    }
+  ],
+  "gadgets": [
+    {
+      "id": "barricade_kit",
+      "name": "Barricade Kit",
+      "type": "Gadget",
+      "description": "A deployable cover that can block incoming damage until it breaks",
+      "utility_info": "500 health Can be picked back up after deploying",
+      "recipe_locked": "Yes",
+      "sell_price": 640,
+      "buy_price": "$1920 (Apollo)",
+      "buy_price_value": 1920,
+      "craft_cost_source": "Gadgets _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "binoculars",
+      "name": "Binoculars",
+      "type": "Gadget",
+      "description": "A basic pair of binoculars with two levels of magnification",
+      "utility_info": "Can be zoomed in twice Can ping through Binoculars",
+      "recipe_locked": "No",
+      "sell_price": 640,
+      "buy_price": "$640 (Shani)",
+      "buy_price_value": 640,
+      "craft_cost": "Utility Bench I 8x Plastic Parts 4x Rubber Parts",
+      "craft_materials": {
+        "Plastic Parts": 8,
+        "Rubber Parts": 4
+      },
+      "crafted_at": "Utility Bench I",
+      "craft_cost_source": "Gadgets _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "blue_light_stick",
+      "name": "Blue Light Stick",
+      "type": "Gadget",
+      "description": "A throwable chemical light that illuminates the area around it.",
+      "utility_info": "Illumination radius: 7m Duration: 40s",
+      "recipe_locked": "Yes",
+      "sell_price": 150,
+      "buy_price": "$450 (Apollo)",
+      "buy_price_value": 450,
+      "craft_cost": "Utility Bench I 3 Chemicals",
+      "craft_cost_source": "Gadgets _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "door_blocker",
+      "name": "Door Blocker",
+      "type": "Gadget",
+      "description": "A locking mechanism that can be placed on large metal doors to limit access",
+      "utility_info": "Can be used on any door without a Raider placed or naturally spawning blocker",
+      "recipe_locked": "Yes",
+      "sell_price": 270,
+      "buy_price": "$810 (Apollo)",
+      "buy_price_value": 810,
+      "craft_cost": "Utility Bench I 3x Metal Parts 3x Rubber Parts",
+      "craft_materials": {
+        "Metal Parts": 3,
+        "Rubber Parts": 3
+      },
+      "crafted_at": "Utility Bench I",
+      "craft_cost_source": "Gadgets _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "green_light_stick",
+      "name": "Green Light Stick",
+      "type": "Gadget",
+      "description": "A throwable chemical light that illuminates the area around it.",
+      "utility_info": "Illumination radius: 7m Duration: 40s",
+      "recipe_locked": "Yes",
+      "sell_price": 150,
+      "buy_price": "$450 (Apollo)",
+      "buy_price_value": 450,
+      "craft_cost": "Utility Bench I 3 Chemicals",
+      "craft_cost_source": "Gadgets _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "noisemaker",
+      "name": "Noisemaker",
+      "type": "Gadget",
+      "description": "A deployable proximity sensor that sounds an alarm when enemy raiders are detected.",
+      "utility_info": "Trigger Radius: 8m Duration 4s",
+      "sell_price": 640,
+      "buy_price": "$1920 (Apollo)",
+      "buy_price_value": 1920,
+      "craft_cost_source": "Gadgets _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "photoelectric_cloak",
+      "name": "Photoelectric Cloak",
+      "type": "Gadget",
+      "description": "A gadget that allows the user to conceal themselves from ARC",
+      "utility_info": "Must be held to be used Has a usage bar that slowly refills when not being used Does not make the Raider invisible, just non-existent to ARC Emits a loud beeping when being used",
+      "recipe_locked": "No",
+      "sell_price": 5000,
+      "craft_cost": "Utility Bench III 2x Advanced Mechanical Components 4x Speaker Components",
+      "craft_materials": {
+        "Advanced Mechanical Components": 2,
+        "Speaker Components": 4
+      },
+      "crafted_at": "Utility Bench III",
+      "craft_cost_source": "Gadgets _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "recorder",
+      "name": "Recorder",
+      "type": "Gadget",
+      "description": "A playable recorder used to attract ARC's attention, and impress other Raiders.",
+      "utility_info": "Illumination Radius: 7m Duration 40s",
+      "recipe_locked": "No",
+      "sell_price": 1000,
+      "buy_price": "$3000 (Apollo)",
+      "buy_price_value": 3000,
+      "craft_cost_source": "Gadgets _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "red_light_stick",
+      "name": "Red Light Stick",
+      "type": "Gadget",
+      "description": "A throwable chemical light that illuminates the area around it.",
+      "utility_info": "Illumination radius: 7m Duration: 40s",
+      "recipe_locked": "Yes",
+      "sell_price": 150,
+      "buy_price": "$450 (Apollo)",
+      "buy_price_value": 450,
+      "craft_cost": "Utility Bench I 3 Chemicals",
+      "craft_cost_source": "Gadgets _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "remote_raider_flare",
+      "name": "Remote Raider Flare",
+      "type": "Gadget",
+      "description": "A deployable device that when manually triggered, launches a Raider Distress Flare",
+      "utility_info": "Can be deployed then detonated remotely Shoots a flare identical to when a Raider is downed",
+      "recipe_locked": "No",
+      "sell_price": 270,
+      "buy_price": "$810 (Apollo)",
+      "buy_price_value": 810,
+      "craft_cost": "Utility Bench I 2x Chemicals 4x Rubber Parts",
+      "craft_materials": {
+        "Chemicals": 2,
+        "Rubber Parts": 4
+      },
+      "crafted_at": "Utility Bench I",
+      "craft_cost_source": "Gadgets _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "snap_hook",
+      "name": "Snap Hook",
+      "type": "Gadget",
+      "description": "A gadget that allows the user to scale structures and cover large distances",
+      "utility_info": "Has a range of 20 meters Has a usage bar that slowly refills when not being used Has 3 uses when fully charged",
+      "craft_cost_source": "Gadgets _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "yellow_light_stick",
+      "name": "Yellow Light Stick",
+      "type": "Gadget",
+      "description": "A throwable chemical light that illuminates the area around it.",
+      "utility_info": "Illumination radius: 7m Duration: 40s",
+      "recipe_locked": "Yes",
+      "sell_price": 150,
+      "buy_price": "$450 (Apollo)",
+      "buy_price_value": 450,
+      "craft_cost": "Utility Bench I 3 Chemicals",
+      "craft_cost_source": "Gadgets _ Arc Raiders Wiki _ Fandom.html table 0"
+    },
+    {
+      "id": "zipline",
+      "name": "Zipline",
+      "type": "Gadget",
+      "description": "A deployable zipline that allows you to quickly move between two locations",
+      "utility_info": "Has a range of 60 meters line-of-sight is needed to deploy (excluding through smoke)",
+      "recipe_locked": "No",
+      "sell_price": 1000,
+      "buy_price": "$3000 (Apollo)",
+      "buy_price_value": 3000,
+      "craft_cost": "Utility Bench I 1x Rope 1x Mechanical Components",
+      "craft_materials": {
+        "Rope": 1,
+        "Mechanical Components": 1
+      },
+      "crafted_at": "Utility Bench I",
+      "craft_cost_source": "Gadgets _ Arc Raiders Wiki _ Fandom.html table 0"
+    }
+  ]
+}

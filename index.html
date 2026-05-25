@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARC Raiders Loadout Cost Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div>
+        <p class="eyebrow">ARC Raiders</p>
+        <h1>Loadout Cost Calculator</h1>
+        <p class="subtitle">
+          Select two weapons, a shield, an augment, ammo, and up to four gadgets. Cost totals update live.
+        </p>
+      </div>
+
+      <div class="headerStats">
+        <div>
+          <strong id="weaponCount">0</strong>
+          <span>Weapons</span>
+        </div>
+        <div>
+          <strong id="shieldCount">0</strong>
+          <span>Shields</span>
+        </div>
+        <div>
+          <strong id="gadgetCount">0</strong>
+          <span>Gadgets</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="loadoutGrid">
+      <div class="panel equipmentPanel">
+        <h2>Equipment</h2>
+
+        <div class="equipmentSlots">
+          <div class="slot weaponSlotLarge" id="primaryWeaponSlot">
+            <span>Primary Weapon</span>
+            <strong>Empty</strong>
+          </div>
+
+          <div class="slot weaponSlotLarge" id="secondaryWeaponSlot">
+            <span>Secondary Weapon</span>
+            <strong>Empty</strong>
+          </div>
+
+          <div class="slot" id="shieldSlot">
+            <span>Shield</span>
+            <strong>Empty</strong>
+          </div>
+
+          <div class="slot" id="augmentSlot">
+            <span>Augment</span>
+            <strong>Empty</strong>
+          </div>
+
+            <div class="slot" id="primaryAmmoSlot">
+            <span>Primary Ammo</span>
+            <strong>Empty</strong>
+            </div>
+
+            <div class="slot" id="secondaryAmmoSlot">
+            <span>Secondary Ammo</span>
+            <strong>Empty</strong>
+            </div>
+        </div>
+      </div>
+
+      <div class="panel backpackPanel">
+        <h2>Backpack</h2>
+
+        <div class="backpackSlots">
+          <div></div><div></div><div></div><div></div><div></div>
+          <div></div><div></div><div></div><div></div><div></div>
+        </div>
+      </div>
+
+      <div class="panel quickUsePanel">
+        <h2>Quick Use <span id="quickUseCounter">0/4</span></h2>
+
+        <div class="quickSlots">
+          <button class="quickSlot active" data-gadget-slot="0">Empty</button>
+          <button class="quickSlot" data-gadget-slot="1">Empty</button>
+          <button class="quickSlot" data-gadget-slot="2">Empty</button>
+          <button class="quickSlot" data-gadget-slot="3">Empty</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="currentCostPanel">
+  <div class="currentCostHeader">
+    <div>
+      <h2>Current Material Cost</h2>
+      <p>All materials required for the selected loadout.</p>
+    </div>
+
+    <div class="currentCostStats">
+      <span id="currentMaterialTypes">0 types</span>
+      <span id="currentMaterialCount">0 total</span>
+    </div>
+  </div>
+
+  <div id="currentCostList" class="currentCostList">
+    <p class="emptyText">Select gear to see material costs.</p>
+  </div>
+    </section>
+
+    <section class="panel kitGeneratorPanel">
+      <div class="kitGeneratorHeader">
+        <div>
+          <h2>Pregenerate Kits</h2>
+          <p class="hint">Generate loadout options by playstyle, budget, range, survivability, and blueprint rules.</p>
+        </div>
+
+        <button id="generateKitsButton" class="generateButton" type="button">Generate 5 Kits</button>
+      </div>
+
+      <div class="kitFilters">
+        <label>
+          <span>Playstyle</span>
+          <select id="playstyleFilter">
+            <option value="balanced">Balanced</option>
+            <option value="aggressive">Aggressive</option>
+            <option value="stealth">Stealth</option>
+            <option value="looting">Loot-focused</option>
+            <option value="arc_hunting">ARC Hunting</option>
+            <option value="budget_rat">Budget Rat Run</option>
+            <option value="support">Squad Support</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Budget</span>
+          <select id="budgetFilter">
+            <option value="standard">Standard</option>
+            <option value="cheap">Cheap</option>
+            <option value="expensive">Expensive</option>
+            <option value="no_rare_materials">No Rare Materials</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Range</span>
+          <select id="rangeFilter">
+            <option value="any">Any</option>
+            <option value="close">Close</option>
+            <option value="mid">Mid</option>
+            <option value="long">Long</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Survivability</span>
+          <select id="survivabilityFilter">
+            <option value="balanced">Balanced</option>
+            <option value="mobile">Mobile</option>
+            <option value="tank">Tank</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Blueprints</span>
+          <select id="blueprintFilter">
+            <option value="any">Any</option>
+            <option value="no_blueprint">No Blueprint Required</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="generatedKitsList" class="generatedKitsList">
+        <p class="emptyText">Choose filters and generate kits.</p>
+      </div>
+    </section>
+
+
+    <section class="dashboard">
+      <section class="panel pickerPanel">
+        <h2>Primary Weapon</h2>
+        <input id="primaryWeaponSearch" class="searchInput" placeholder="Search primary weapons..." />
+        <div id="primaryWeaponList" class="itemList"></div>
+      </section>
+
+      <section class="panel pickerPanel">
+        <h2>Secondary Weapon</h2>
+        <input id="secondaryWeaponSearch" class="searchInput" placeholder="Search secondary weapons..." />
+        <div id="secondaryWeaponList" class="itemList"></div>
+      </section>
+
+      <section class="panel pickerPanel">
+        <h2>Shield</h2>
+        <input id="shieldSearch" class="searchInput" placeholder="Search shields..." />
+        <div id="shieldList" class="itemList"></div>
+      </section>
+
+      <section class="panel pickerPanel">
+        <h2>Augment</h2>
+        <input id="augmentSearch" class="searchInput" placeholder="Search augments..." />
+        <div id="augmentList" class="itemList"></div>
+      </section>
+
+      <section class="panel pickerPanel">
+        <h2>Ammo</h2>
+        <input id="ammoSearch" class="searchInput" placeholder="Search ammo..." />
+        <div id="ammoList" class="itemList"></div>
+      </section>
+    <section class="panel pickerPanel">
+    <h2>Quick-Use Items</h2>
+    <p class="hint">
+        Click a quick-use slot, then search medical, grenades, or gadgets.
+    </p>
+    <input
+        id="gadgetSearch"
+        class="searchInput"
+        placeholder="Search grenades, medical, gadgets..."
+    />
+    <div id="gadgetList" class="itemList"></div>
+    </section>
+
+      <aside class="panel materialsPanel">
+        <h2>Consumed Materials</h2>
+        <div id="materialsList" class="materialsList">
+          <p class="emptyText">Select gear to see material totals.</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+
+  <div id="quickUseMenuBackdrop" class="quickUseMenuBackdrop" hidden></div>
+
+  <section
+    id="quickUseMenu"
+    class="quickUseMenu"
+    aria-hidden="true"
+    aria-labelledby="quickUseMenuTitle"
+  >
+    <div class="quickUseMenuHeader">
+      <div>
+        <p class="quickUseMenuEyebrow">Quick Use</p>
+        <h2 id="quickUseMenuTitle">Select Item</h2>
+      </div>
+
+      <button id="quickUseMenuClose" class="quickUseMenuClose" type="button" aria-label="Close quick-use item menu">
+        ×
+      </button>
+    </div>
+
+    <input
+      id="quickUseMenuSearch"
+      class="quickUseMenuSearch"
+      type="search"
+      placeholder="Search medical, grenades, gadgets..."
+      autocomplete="off"
+    />
+
+    <div id="quickUseMenuList" class="quickUseMenuList"></div>
+  </section>
+
+
+  <script src="app.js"></script>
+</body>
+</html>
