@@ -1,4 +1,4 @@
-const DATA_FILE = "./raw_pages/data_with_quick_slot_items.json";
+const DATA_FILE = "./data.json";
 
 let data = null;
 
